@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.4.1] – 2026-12-16
+### Geändert
+- Wahlprotokoll immer mind. 3 Seiten: Deckblatt (Angaben, Wahlkommission, Voraussetzungen, Wahlregeln, Übersicht der Wahlgänge), Folgeseiten mit den Wahlgängen, letzte Seite Ergebnis und Unterschriften
+
 ## [2.4.0] – 2026-12-16
 ### Neu
 - Wahlprotokoll-Muster zum Vorab-Drucken (Startmenü Punkt 2): Wahlgänge und Bewerberzeilen wählbar, Ankreuzfelder
