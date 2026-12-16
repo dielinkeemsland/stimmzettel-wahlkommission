@@ -6,11 +6,11 @@ Offline-Werkzeug für Wahlen nach der **Wahlordnung der Partei Die Linke** (Fass
 `index.html` im Browser öffnen (Download oder GitHub Pages). Keine Installation, kein Internet nötig.
 
 ### 1. Ausfüllbaren Druck erstellen
-Blanko-Stimmzettel auf Vorrat: Wahl wählen, Anzahl potentieller Bewerber (3/5/10 oder frei bis 20), Anzahl Stimmzettel.
-4 Stimmzettel pro A4-Seite (A6), ab 11 Zeilen 2 pro Seite (A4 quer).
+Muster-Stimmzettel zum Ausfüllen (z. B. Druck vor der Sitzung): Wahl wählen oder offen lassen, Anzahl potentieller Bewerber (3/5/10 oder frei bis 20), Anzahl Stimmzettel. Leere Angaben werden als Linien gedruckt.
+Querformat: 4 Stimmzettel pro A4-Seite (A6 quer) bis 10 Namen, 11–14 Namen 2 pro Seite, darüber 1 pro Seite.
 
 ### 2. Wahl live (für die Wahlkommission)
-Einrichtung → je Wahlgang: Bewerber → Stimmzettel → Stimmabgabe → Auszählung → Ergebnis → Protokoll
+Einrichtung als Fragen Seite für Seite (Versammlung → Welche Wahl? → Plätze → Quotierung → Bewerber → Quorum Standard/Alternative → „Das braucht es zur Wahl“ → Prüfung) → je Wahlgang: Bewerber → Stimmzettel → Stimmabgabe → Auszählung → Ergebnis → Protokoll
 - Stimmzettel mit Namen drucken **oder** vorhandene Vordrucke nutzen (dann Ausfüll-Anleitung statt Druck)
 - Nein-Spalte nach § 8 Abs. 5, Ja-Stimmen-Grenze nach § 8 Abs. 4
 - Auszählung jedes Stimmzettels mit automatischer Ungültig-Erkennung (§ 9 Abs. 2) oder Summen-Eingabe mit Plausibilitätsprüfung
