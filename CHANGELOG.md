@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.0] – 2026-12-16
+### Neu
+- Regeln der Kreissatzung KV Emsland (2025): Einladungsfrist 14 Tage mit Ankündigung der Wahl (§ 3 Abs. 3/4), Beschlussfähigkeit ab 5 Stimmberechtigten (§ 8 Abs. 3/4), GO-Anträge mit einfacher Mehrheit (§ 3 Abs. 7)
+- Hinweise je Amt: Kreisvorstand (§ 4), Vorsitz/Schatzmeister/in nur Bestätigung (§ 4 Abs. 7/10), Rechnungsprüfer/innen (§ 5 Abs. 5)
+- Neues Amt „Kreisvorstand (Kreissprecher*innenrat)“; Kreissatzungs-Werte in den Einstellungen änderbar
+
 ## [2.1.0] – 2026-12-16
 ### Geändert
 - Stimmzettel im Querformat: 4 pro A4-Seite (A6 quer) bis 10 Namen, darüber 2 bzw. 1 pro Seite

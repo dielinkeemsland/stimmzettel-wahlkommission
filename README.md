@@ -19,6 +19,8 @@ Einrichtung als Fragen Seite für Seite (Versammlung → Welche Wahl? → Plätz
 - Quotierung: Wahlgang Frauen-Plätze, dann verbleibende Plätze (§ 6)
 - Ersatzdelegierte (§ 11 Abs. 2), Annahme der Wahl (§ 13 Abs. 1), Protokoll mit Unterschriftsfeldern (§ 13 Abs. 2)
 
+Zusätzlich berücksichtigt (abschaltbar in den Einstellungen): Kreissatzung KV Emsland (2025) – Einladungsfrist 14 Tage, Beschlussfähigkeit ab 5 Stimmberechtigten, GO-Anträge mit einfacher Mehrheit, Hinweise zu Vorstand und Rechnungsprüfung.
+
 Nicht automatisch geprüft: Mandatsträger-Höchstzahl bei Partei-/Landesvorstand (§ 11 Abs. 4, § 12 Abs. 3).
 
 ## Datenschutz
