@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.4.0] – 2026-12-16
+### Neu
+- Wahlprotokoll-Muster zum Vorab-Drucken (Startmenü Punkt 2): Wahlgänge und Bewerberzeilen wählbar, Ankreuzfelder
+### Geändert
+- Live-Wahlprotokoll neu gestaltet: Logo, nummerierte Abschnitte (Allgemein, Wahlkommission, Voraussetzungen, Wahlregeln, Wahlgänge, Ergebnis, Unterschriften), Seitenzahlen
+
 ## [2.3.1] – 2026-12-16
 ### Geändert
 - Gliederung als Auswahl (Ortsverband / Kreisverband / Landesverband / Andere) plus Name; Versammlung wird passend vorgeschlagen
