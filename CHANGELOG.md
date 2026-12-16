@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.3.1] – 2026-12-16
+### Geändert
+- Gliederung als Auswahl (Ortsverband / Kreisverband / Landesverband / Andere) plus Name; Versammlung wird passend vorgeschlagen
+
 ## [2.3.0] – 2026-12-16
 ### Geändert
 - Summen-Eingabe: nur noch Ja (und ggf. Nein) eintragen, Enthaltungen werden berechnet; Anzeige „Ja-Stimmen gesamt von höchstens …“
