@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.0] – 2026-12-16
+### Geändert
+- Summen-Eingabe: nur noch Ja (und ggf. Nein) eintragen, Enthaltungen werden berechnet; Anzeige „Ja-Stimmen gesamt von höchstens …“
+- Delegierte, die die Wahl nicht annehmen: Hinweis auf Nachrücken der Ersatzdelegierten (§ 13 Abs. 4)
+
 ## [2.2.1] – 2026-12-16
 ### Geändert
 - Muster zum Ausfüllen: Hinweiszeile unten entfernt
