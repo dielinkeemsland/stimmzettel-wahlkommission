@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.1] – 2026-12-16
+### Geändert
+- Muster zum Ausfüllen: Hinweiszeile unten entfernt
+- Stimmzettel mit Namen: Hinweiszeile nennt die konkrete Zahl der Ja-Stimmen; „Bemerkungen = ungültig“ entfernt (nicht pauschal richtig, § 9 Abs. 2)
+
 ## [2.2.0] – 2026-12-16
 ### Neu
 - Regeln der Kreissatzung KV Emsland (2025): Einladungsfrist 14 Tage mit Ankündigung der Wahl (§ 3 Abs. 3/4), Beschlussfähigkeit ab 5 Stimmberechtigten (§ 8 Abs. 3/4), GO-Anträge mit einfacher Mehrheit (§ 3 Abs. 7)
