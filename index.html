@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimmzettel &amp; Wahlkommission · Die Linke</title>
+<style id="pageStyle">@page{size:A4 portrait;margin:0}</style>
+<style>
+:root{--rot:#d0021b;--ink:#1a1a1a;--grau:#666;--linie:#dcdcdc;--bg:#f5f5f3;--ok:#1d7a3a;--warn:#9a5b00;--err:#b00020;--blau:#2a5db0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+a{color:var(--blau)}
+header.app{background:#fff;border-bottom:3px solid var(--rot);padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.app h1{font-size:17px;margin:0;cursor:pointer}
+header.app .ver{color:var(--grau);font-size:12px}
+header.app .sp{flex:1}
+#app{max-width:1500px;margin:0 auto;padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(380px,600px) 1fr;gap:18px}
+.gridL{display:grid;grid-template-columns:240px 1fr;gap:18px}
+@media(max-width:1050px){.grid2,.gridL{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:18px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px}h3{font-size:15px;margin:16px 0 6px}
+p.hint{color:var(--grau);font-size:13px;margin:0 0 12px;line-height:1.45}
+label.l{display:block;font-size:13px;font-weight:bold;margin:12px 0 4px}
+label.l .opt{font-weight:normal;color:var(--grau)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:8px;border:1px solid #bbb;border-radius:5px;font-size:14px;font-family:inherit;background:#fff}
+input.bad,select.bad{border-color:var(--err);background:#fff5f6}
+textarea{min-height:60px}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.opts label,.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;cursor:pointer}
+.chk{margin-top:9px}
+button{font-family:inherit;font-size:14px;padding:8px 14px;border-radius:6px;border:1px solid #999;background:#fff;cursor:pointer}
+button.prim{background:var(--rot);border-color:var(--rot);color:#fff;font-weight:bold}
+button.gross{padding:12px 20px;font-size:15px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btns .sp{flex:1}
+.seg{display:inline-flex;border:1px solid #999;border-radius:6px;overflow:hidden;vertical-align:middle}
+.seg button{border:0;border-radius:0;border-right:1px solid #999;padding:7px 14px}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.msg{padding:8px 10px 8px 32px;position:relative;border-radius:5px;margin:6px 0;line-height:1.4;font-size:13.5px}
+.msg::before{position:absolute;left:10px;top:8px;font-weight:bold}
+.msg.e{background:#fdecee;color:var(--err)}.msg.e::before{content:"✗"}
+.msg.w{background:#fff4e0;color:var(--warn)}.msg.w::before{content:"!"}
+.msg.i{background:#eef3fb;color:#223}.msg.i::before{content:"i";color:var(--blau)}
+.msg.o{background:#eaf6ee;color:var(--ok)}.msg.o::before{content:"✓"}
+ol.todo{margin:6px 0;padding-left:22px;line-height:1.6}
+ol.todo li{margin-bottom:4px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:30px auto}
+@media(max-width:800px){.menu{grid-template-columns:1fr}}
+.menu .kachel{background:#fff;border:2px solid var(--linie);border-radius:10px;padding:26px;cursor:pointer;text-align:left}
+.menu .kachel:hover{border-color:var(--rot)}
+.menu .kachel .n{font-size:34px;font-weight:900;color:var(--rot)}
+.menu .kachel h2{font-size:20px;margin:6px 0}
+.menu .kachel p{color:var(--grau);margin:0;line-height:1.45}
+.side .wg{display:block;width:100%;text-align:left;margin-bottom:6px;padding:9px 10px;line-height:1.3}
+.side .wg.on{border-color:var(--rot);border-width:2px}
+.side .wg small{color:var(--grau);display:block}
+.steps{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.steps button{flex:1;min-width:92px;font-size:12px;padding:7px 4px;color:var(--grau);background:#fafafa}
+.steps button.on{background:var(--rot);color:#fff;border-color:var(--rot)}
+.steps button.ok{color:var(--ok);border-color:var(--ok)}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{border-bottom:1px solid #e5e5e5;padding:6px 6px;text-align:left;vertical-align:middle}
+table.t th{font-size:12px;color:var(--grau);font-weight:bold}
+table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.t input[type=text]{padding:6px}
+table.t input[type=number]{padding:5px;width:72px}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold}
+.tag.g{background:#dff3e5;color:var(--ok)}.tag.r{background:#fdecee;color:var(--err)}.tag.y{background:#fff1d6;color:var(--warn)}.tag.b{background:#e6eefb;color:var(--blau)}
+.vote{display:flex;gap:6px}
+.vote button{min-width:76px;padding:9px 8px;font-weight:bold}
+.vote button.J.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.vote button.N.on{background:var(--err);color:#fff;border-color:var(--err)}
+.vote button.E.on{background:#555;color:#fff;border-color:#555}
+.zaehler{font-size:22px;font-weight:bold}
+.big{font-size:28px;font-weight:900}
+.vorschau{background:#8a8a8a;padding:14px;border-radius:8px;overflow:hidden}
+.vorschau .sheet{transform-origin:top left;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.mut{color:var(--grau)}
+.liste-z{max-height:260px;overflow:auto;border:1px solid #eee;border-radius:5px}
+/* ---------- Druck ---------- */
+.sheet{background:#fff;color:#000;position:relative;overflow:hidden}
+.sheet.p4{width:210mm;height:297mm;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm}
+.sheet.p2{width:297mm;height:210mm;display:grid;grid-template-columns:148.5mm 148.5mm;grid-template-rows:210mm}
+.sheet.a4{width:210mm;height:297mm}
+.zelle{position:relative;overflow:hidden}
+.p4 .zelle:nth-child(odd),.p2 .zelle:nth-child(odd){border-right:0.25mm dashed #999}
+.p4 .zelle:nth-child(-n+2){border-bottom:0.25mm dashed #999}
+.z{padding:6mm 6mm 4.5mm;height:100%;display:flex;flex-direction:column}
+.z-kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:0.5mm solid #000;padding-bottom:1.2mm}
+.z-wm{font-weight:900;font-size:4.6mm;letter-spacing:-.1mm}
+.z-wm.rot{color:var(--rot)}
+.z-wm img{height:6.5mm;width:auto;display:block}
+.z-gl{font-size:2.4mm;text-align:right;max-width:55%}
+.z-titel{font-size:4.2mm;font-weight:bold;margin-top:1.8mm}
+.z-wahl{font-size:3.2mm;margin-top:1mm;display:flex;gap:1.5mm;align-items:baseline}
+.z-wahl b{font-size:3.4mm}
+.z-meta{display:flex;justify-content:space-between;align-items:center;margin-top:2mm;gap:2mm}
+.z-wg{font-size:3mm}
+.z-ja{border:0.5mm solid #000;padding:1mm 2.2mm;font-size:3.4mm;font-weight:bold;white-space:nowrap}
+.z-ja b{font-size:4.6mm}
+.leer{display:inline-block;border-bottom:0.3mm solid #000;min-width:12mm;height:3.4mm;flex:1}
+.leer.k{min-width:8mm;flex:0 0 auto}
+.z-tab{width:100%;border-collapse:collapse;margin-top:2.2mm;table-layout:fixed}
+.z-tab th{font-size:2.4mm;font-weight:bold;padding:0 .5mm .8mm;border-bottom:0.4mm solid #000;text-align:center}
+.z-tab th.nm{text-align:left}
+.z-tab td{border:0.25mm solid #000;padding:0 1.2mm;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.z-tab td.nm{text-align:left}
+.z-tab td.nr{font-weight:bold}
+.z-tab td.weg{background:repeating-linear-gradient(45deg,#fff 0 .9mm,#bbb .9mm 1.2mm)}
+.kr{display:inline-block;border:0.35mm solid #000;border-radius:50%;vertical-align:middle}
+.z-fuss{margin-top:auto;font-size:2.25mm;line-height:1.3;padding-top:1.2mm;color:#111}
+.muster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.muster span{font-size:20mm;font-weight:900;color:rgba(0,0,0,.09);transform:rotate(-35deg)}
+.prot{padding:14mm 15mm 12mm;font-size:3.2mm;line-height:1.4;min-height:297mm;display:flex;flex-direction:column}
+.sheet.lang{height:auto;min-height:297mm;overflow:visible}
+.prot tr{break-inside:avoid}
+.prot h1{font-size:5.5mm;margin:0 0 1mm}
+.prot h2{font-size:4mm;margin:4mm 0 1.5mm;border-bottom:0.3mm solid #000}
+.prot table{width:100%;border-collapse:collapse;margin:1.5mm 0}
+.prot th,.prot td{border:0.25mm solid #000;padding:1mm 1.5mm;text-align:left;font-size:3mm}
+.prot td.n{text-align:right}
+.prot .sig{display:flex;gap:10mm;margin-top:auto;padding-top:12mm}
+.prot .sig div{flex:1;border-top:0.3mm solid #000;padding-top:1.2mm;font-size:2.8mm}
+#druck{display:none}
+@media print{
+  body{background:#fff}
+  header.app,#app{display:none!important}
+  #druck{display:block}
+  #druck .sheet{break-after:page;page-break-after:always;box-shadow:none}
+  #druck .sheet:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <img id="hlogo" alt="" style="height:26px"><h1 data-act="menu" title="Zum Startmenü">Stimmzettel &amp; Wahlkommission · Die Linke</h1>
+  <span class="ver" id="ver"></span>
+  <span class="sp"></span>
+  <button data-act="menu">Startmenü</button>
+</header>
+<div id="app"></div>
+<div id="druck"></div>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<input type="file" id="fileLogo" accept="image/png,image/jpeg,image/svg+xml" hidden>
+
+<script>
+"use strict";
+/* =====================================================================
+   Stimmzettel & Wahlkommission · Die Linke
+   Grundlage: Wahlordnung der Partei Die Linke (Fassung Oktober 2024)
+   Läuft vollständig lokal im Browser. Keine Datenübertragung.
+   ===================================================================== */
+const VERSION = "2.0.0";
+const UPDATE_URL = "https://github.com/dielinkeemsland/stimmzettel-wahlkommission/releases"; // z. B. https://github.com/<org>/<repo>/releases
+const LS_KEY = "sz_app_v2";
+const LOGO_STD = "data:image/png;base64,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";
+
+/* ---------- Konstanten ---------- */
+const AEMTER = [
+  {id:"",        t:"– bitte wählen –"},
+  {id:"vors",    t:"Vorsitzende/r", n:1},
+  {id:"stv",     t:"Stellvertretende/r Vorsitzende/r", n:1},
+  {id:"schatz",  t:"Schatzmeister/in", n:1},
+  {id:"vorstand",t:"Weitere Mitglieder des Vorstandes", n:4},
+  {id:"del_lpt", t:"Delegierte zum Landesparteitag", n:4, del:true},
+  {id:"del_bpt", t:"Delegierte zum Bundesparteitag", n:2, del:true},
+  {id:"ersatz",  t:"Ersatzdelegierte", n:2, del:true},
+  {id:"finrev",  t:"Finanzrevisionskommission", n:2},
+  {id:"schied",  t:"Schiedskommission", n:3},
+  {id:"liste",   t:"Listenplatz (öffentliche Wahl)", n:1},
+  {id:"direkt",  t:"Direktkandidatur Wahlkreis", n:1},
+  {id:"frei",    t:"Anderes Amt (freie Eingabe)"}
+];
+const TYP = {
+  einzel:   {t:"Wahlgang", p:"§ 5"},
+  gemeinsam:{t:"Gemeinsamer Wahlgang (Teilung entfällt)", p:"§ 6 Abs. 2"},
+  frauen:   {t:"Wahlgang Frauen-Plätze", p:"§ 6 Abs. 1"},
+  gemischt: {t:"Wahlgang verbleibende Plätze", p:"§ 6 Abs. 1"},
+  weiterer: {t:"Weiterer Wahlgang", p:"§ 12 Abs. 1"},
+  stichwahl:{t:"Stichwahl", p:"§ 12 Abs. 2 / § 11 Abs. 3"}
+};
+const UNG = {
+  zuviel:"Mehr Ja-Stimmen als zulässig",
+  unklar:"Wille nicht erkennbar (z. B. mehrere Kreuze bei einem Namen, unklare Zeichen)",
+  geheim:"Verletzt das Wahlgeheimnis (Name, Unterschrift, Bemerkungen, Zusätze)",
+  fremd:"Kein einheitlicher Stimmzettel dieses Wahlgangs (andere Form/Farbe)",
+  sonst:"Sonstiger Grund (Entscheidung der Wahlkommission, im Protokoll erläutern)"
+};
+const SCHRITTE = ["Bewerber","Stimmzettel","Stimmabgabe","Auszählung","Ergebnis","Protokoll"];
+
+/* ---------- Hilfen ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean = s => String(s??"").replace(/\s+/g," ").trim();
+const coll = new Intl.Collator("de",{sensitivity:"base",ignorePunctuation:true});
+const NAME_RE = /^[\p{L}][\p{L}\p{M}'’ .\-]*$/u;
+const pl = (n,e,m) => n===1?e:m;
+const int = v => { const n=parseInt(v,10); return Number.isFinite(n)?n:null; };
+const heute = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const fmtD = d => { if(!d) return ""; const [y,m,t]=d.split("-"); return `${t}.${m}.${y}`; };
+const uid = () => Math.random().toString(36).slice(2,9);
+const msg = (c,t) => `<div class="msg ${c}">${t}</div>`;
+const nameK = k => `${k.nn}, ${k.vn}`;
+
+/* ---------- Zustand ---------- */
+function neuerZustand(){
+  return {
+    screen:"menu",
+    einst:{gliederung:"", logo:"", farbe:"rot"},
+    druck:{amtId:"", amtFrei:"", bewerber:5, exemplare:20, wahlgang:"", ja:"", muster:false},
+    live:null
+  };
+}
+function neueLive(){
+  return {
+    versammlung:"", datum:heute(), ort:"", amtId:"", amtFrei:"", delegierte:false,
+    plaetze:1, aufteilung:"zwei", frauenPlaetze:1,
+    mehrheit:"absolut", quorumOhneNein:25, quorumHoch:50,
+    beschluesse:"", c1:false, c2:false, c3:false,
+    eingerichtet:false, wgs:[], aktiv:0, vertagt:false
+  };
+}
+function neuerWG(o){
+  return Object.assign({
+    id:uid(), typ:"einzel", phase:"einzel", plaetze:1, kandidaten:[], neueErlaubt:true,
+    bestFrauen:false, zettelArt:"", zeilenVordruck:null, druckAnzahl:"",
+    anwesend:"", ausgegeben:"", abgegeben:"",
+    modus:"einzeln", zettel:[], summen:{}, sumG:"", sumU:"", notizAbw:"", notizUng:"",
+    annahme:{}, los:[], fertig:false, schritt:0, folge:"", regel:null
+  }, o||{});
+}
+let APP = laden() || neuerZustand();
+let UI = {cur:{}, ung:{}, sonstText:""};   // aktueller Stimmzettel in der Auszählung (nicht gespeichert)
+function laden(){ try{ const s=localStorage.getItem(LS_KEY); if(!s) return null; const j=JSON.parse(s); return Object.assign(neuerZustand(),j); }catch(e){ return null; } }
+let saveT; function speichern(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{localStorage.setItem(LS_KEY,JSON.stringify(APP))}catch(e){} },200); }
+const L = () => APP.live;
+const WG = () => L() && L().wgs[L().aktiv];
+
+function amtText(o){
+  if(!o) return "";
+  if(o.amtId==="frei") return clean(o.amtFrei);
+  const a=AEMTER.find(x=>x.id===o.amtId);
+  return a && a.id ? a.t + (o.amtId==="liste"&&clean(o.amtFrei)?" "+clean(o.amtFrei):"") : "";
+}
+function sortK(wg){ return wg.kandidaten.filter(k=>clean(k.vn)||clean(k.nn)).map(k=>Object.assign({},k,{vn:clean(k.vn),nn:clean(k.nn),zus:clean(k.zus)})).sort((a,b)=>coll.compare(a.nn,b.nn)||coll.compare(a.vn,b.vn)); }
+function neinErlaubt(wg){ return wg.typ!=="stichwahl" && sortK(wg).length <= wg.plaetze; }
+
+/* =====================================================================
+   STIMMZETTEL (Druck)
+   ===================================================================== */
+function zettelHTML(o){
+  // o: {wahl, wg, ja, nein(bool), namen:[] | null, zeilen, layout:4|2, muster}
+  const E=APP.einst;
+  const rows=o.zeilen, tabH = o.layout===4 ? 92 : 148;
+  const rh = Math.min(11, tabH/(rows+1));
+  const fs = Math.max(2.4, Math.min(3.5, rh*0.42));
+  const kd = Math.max(3, Math.min(5.5, rh*0.62));
+  const wm = `<img src="${E.logo||LOGO_STD}" alt="Die Linke">`;
+  let tr="";
+  for(let i=0;i<rows;i++){
+    const nm = o.namen ? (o.namen[i]? esc(o.namen[i]) : "") : "";
+    const weg = o.namen && !o.namen[i];
+    tr += `<tr style="height:${rh}mm;font-size:${fs}mm"><td class="nr">${i+1}</td><td class="nm${weg?" weg":""}">${nm}</td>`+
+      `<td${weg?' class="weg"':""}><span class="kr" style="width:${kd}mm;height:${kd}mm"></span></td>`+
+      (o.nein?`<td${weg?' class="weg"':""}><span class="kr" style="width:${kd}mm;height:${kd}mm"></span></td>`:"")+
+      `<td${weg?' class="weg"':""}><span class="kr" style="width:${kd}mm;height:${kd}mm"></span></td></tr>`;
+  }
+  const cw = o.nein ? 11 : 13;
+  return `<div class="z">
+    <div class="z-kopf"><span class="z-wm">${wm}</span><span class="z-gl">${esc(clean(E.gliederung))}</span></div>
+    <div class="z-titel">Stimmzettel</div>
+    <div class="z-wahl">Wahl: ${o.wahl?`<b>${esc(o.wahl)}</b>`:'<span class="leer"></span>'}</div>
+    <div class="z-meta">
+      <span class="z-wg">Wahlgang: ${o.wg?`<b>${esc(o.wg)}</b>`:'<span class="leer k"></span>'}</span>
+      <span class="z-ja">Ja-Stimmen: ${o.ja?`<b>${o.ja}</b>`:'<span class="leer k" style="height:4.4mm"></span>'}</span>
+    </div>
+    <table class="z-tab"><colgroup><col style="width:6mm"><col><col style="width:${cw}mm">${o.nein?`<col style="width:${cw}mm">`:""}<col style="width:${cw+3}mm"></colgroup>
+      <thead><tr><th>Nr.</th><th class="nm">Name</th><th>Ja</th>${o.nein?"<th>Nein</th>":""}<th>Enthaltung</th></tr></thead>
+      <tbody>${tr}</tbody></table>
+    <div class="z-fuss">Je Name ein Kreuz · ohne Kreuz = Enthaltung · mehr Ja-Stimmen als angegeben oder Bemerkungen = ungültig</div>
+    ${o.muster?'<div class="muster"><span>MUSTER</span></div>':""}
+  </div>`;
+}
+function boegenHTML(o, anzahl, nurErsteSeite){
+  const pro = o.layout===4 ? 4 : 2;
+  const seiten = Math.max(1,Math.ceil(anzahl/pro));
+  const z = zettelHTML(o);
+  let h="";
+  for(let s=0;s<(nurErsteSeite?1:seiten);s++){
+    const n = Math.min(pro, anzahl - s*pro);
+    let zellen=""; for(let i=0;i<pro;i++) zellen += `<div class="zelle">${i<n?z:""}</div>`;
+    h += `<div class="sheet ${pro===4?"p4":"p2"}">${zellen}</div>`;
+  }
+  return {html:h, seiten};
+}
+function layoutFuer(zeilen){ return zeilen<=10 ? 4 : 2; }
+function drucken(html, quer){
+  $("pageStyle").textContent = `@page{size:A4 ${quer?"landscape":"portrait"};margin:0}`;
+  $("druck").innerHTML = html;
+  setTimeout(()=>{ window.print(); setTimeout(()=>{ $("druck").innerHTML=""; $("pageStyle").textContent="@page{size:A4 portrait;margin:0}"; },800); },60);
+}
+function vorschau(html, quer){
+  const id="vs"+uid();
+  setTimeout(()=>{
+    const v=$(id); if(!v) return; const sh=v.querySelector(".sheet"); if(!sh) return;
+    const pxW=(quer?297:210)*96/25.4, pxH=(quer?210:297)*96/25.4;
+    const sc=Math.min(1,(v.clientWidth-28)/pxW);
+    sh.style.transform=`scale(${sc})`; sh.style.marginBottom=`${-pxH*(1-sc)}px`; sh.style.marginRight=`${-pxW*(1-sc)}px`;
+  },0);
+  return `<div class="vorschau" id="${id}">${html}</div>`;
+}
+
+/* =====================================================================
+   AUSWERTUNG (Wahlordnung §§ 8–12)
+   ===================================================================== */
+function stats(wg){
+  const K=sortK(wg), p={}; K.forEach(k=>p[k.id]={J:0,N:0,E:0});
+  let g=0,u=0; const gr={};
+  if(wg.modus==="einzeln"){
+    wg.zettel.forEach(z=>{
+      if(z.ung && z.ung.length){ u++; z.ung.forEach(r=>gr[r]=(gr[r]||0)+1); return; }
+      g++; K.forEach(k=>{ const v=z.m[k.id]; if(v==="J") p[k.id].J++; else if(v==="N") p[k.id].N++; else p[k.id].E++; });
+    });
+  } else {
+    g=int(wg.sumG)||0; u=int(wg.sumU)||0;
+    K.forEach(k=>{ const s=wg.summen[k.id]||{}; p[k.id]={J:int(s.J)||0,N:int(s.N)||0,E:int(s.E)||0}; });
+  }
+  return {K,p,g,u,erfasst: wg.modus==="einzeln"? wg.zettel.length : g+u, gr};
+}
+function regelVon(wg){ return wg.regel || L(); }
+function mehrheitsRegel(wg){
+  const l=regelVon(wg);
+  if(wg.typ==="stichwahl") return {art:"stich", text:"Stichwahl: gewählt sind die Bewerber mit den meisten Ja-Stimmen (§ 12 Abs. 2)."};
+  const nein=neinErlaubt(wg);
+  if(l.mehrheit==="einfach"){
+    return nein ? {art:"einfach", text:"Einfache Mehrheit: mehr Ja- als Nein-Stimmen (§ 10 Abs. 2)."}
+                : {art:"viertel", q:l.quorumOhneNein, text:`Ohne Nein-Stimmen: Ja-Stimmen auf mindestens ${l.quorumOhneNein} % der gültigen Stimmzettel (§ 10 Abs. 2${l.quorumOhneNein!==25?", per Beschluss":""}).`};
+  }
+  if(l.mehrheit==="hoch") return {art:"hoch", q:l.quorumHoch, text:`Erhöhtes Quorum: Ja-Stimmen auf mehr als ${l.quorumHoch} % der gültigen Stimmzettel (§ 10 Abs. 1 Satz 2).`};
+  return {art:"absolut", text:"Absolute Mehrheit: mehr Ja-Stimmen als Nein-Stimmen und Enthaltungen zusammen (§ 10 Abs. 1)."};
+}
+function hatMehrheit(r, s, g){
+  if(g<=0) return {ok:false, why:"keine gültigen Stimmzettel"};
+  switch(r.art){
+    case "stich":   return {ok:s.J>0, why:`${s.J} Ja`};
+    case "einfach": return {ok:s.J>s.N, why:`Ja ${s.J} ${s.J>s.N?">":"≤"} Nein ${s.N}`};
+    case "viertel": { const min=Math.ceil(g*r.q/100); return {ok:s.J>=min && s.J>0, why:`Ja ${s.J} ${s.J>=min?"≥":"<"} ${min} (${r.q} % von ${g})`}; }
+    case "hoch":    { const ok=s.J*100>g*r.q; return {ok, why:`Ja ${s.J} ${ok?">":"≤"} ${r.q} % von ${g} (${(g*r.q/100).toLocaleString("de")})`}; }
+    default:        return {ok:s.J>s.N+s.E, why:`Ja ${s.J} ${s.J>s.N+s.E?">":"≤"} Nein+Enth. ${s.N+s.E}`};
+  }
+}
+function auswerten(wg){
+  const st=stats(wg), r=mehrheitsRegel(wg), P=wg.plaetze;
+  const zeilen = st.K.map(k=>{ const s=st.p[k.id]; const m=hatMehrheit(r,s,st.g); return {k, ...s, ok:m.ok, why:m.why, status:"nein"}; });
+  const mit = zeilen.filter(z=>z.ok).sort((a,b)=>b.J-a.J);
+  let gew=[], gleich=null;
+  if(mit.length<=P) gew=mit.slice();
+  else {
+    const cut=mit[P-1].J, oben=mit.filter(z=>z.J>cut), amCut=mit.filter(z=>z.J===cut), frei=P-oben.length;
+    if(amCut.length<=frei) gew=oben.concat(amCut);
+    else {
+      gew=oben.slice(); gleich={kand:amCut, plaetze:frei};
+      if(wg.typ==="stichwahl" && wg.los.length===frei && wg.los.every(id=>amCut.some(z=>z.k.id===id))){
+        amCut.forEach(z=>{ if(wg.los.includes(z.k.id)){ gew.push(z); z.los=true; } });
+        gleich.geklaert=true;
+      }
+    }
+  }
+  gew.forEach(z=>z.status="gew");
+  if(gleich && !gleich.geklaert) gleich.kand.forEach(z=>z.status="gleich");
+  const ersatz=[];
+  if(L().delegierte && wg.typ!=="stichwahl"){
+    mit.filter(z=>z.status==="nein").forEach((z,i)=>{ z.status="ersatz"; z.ersatzNr=i+1; ersatz.push(z); });
+  }
+  const angenommen=gew.filter(z=>!wg.annahme[z.k.id+"_x"]);
+  const abgelehnt=gew.filter(z=>wg.annahme[z.k.id+"_x"]);
+  const offenGleich = gleich && !gleich.geklaert ? gleich.plaetze : 0;
+  const offen = P - angenommen.length - offenGleich;
+  zeilen.sort((a,b)=>b.J-a.J || coll.compare(a.k.nn,b.k.nn));
+  return {st, r, zeilen, gew, gleich, ersatz, angenommen, abgelehnt, offen, offenGleich};
+}
+function stichVorschlag(wg, ausw, plaetze){
+  // § 12 Abs. 2: noch nicht gewählte Bewerber mit den meisten Ja-Stimmen, höchstens doppelt so viele wie Plätze (bei Gleichstand mehr)
+  const gewIds=new Set(ausw.gew.map(z=>z.k.id));
+  const rest=ausw.zeilen.filter(z=>!gewIds.has(z.k.id) && z.J>0).sort((a,b)=>b.J-a.J);
+  const max=2*plaetze;
+  if(rest.length<=max) return rest;
+  const grenze=rest[max-1].J;
+  return rest.filter((z,i)=>i<max || z.J===grenze);
+}
+function besetztGesamt(phase){
+  return L().wgs.filter(w=>w.fertig && (!phase || w.phase===phase)).reduce((s,w)=>s+auswerten(w).angenommen.length,0);
+}
+
+/* =====================================================================
+   PRÜFUNGEN je Schritt
+   ===================================================================== */
+function pruefeEinrichtung(){
+  const l=L(), E=[];
+  if(!clean(l.versammlung)) E.push("Bezeichnung der Versammlung fehlt.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(l.datum||"")) E.push("Datum fehlt oder ist ungültig.");
+  if(!l.amtId) E.push("Bitte das Amt / Mandat auswählen.");
+  if(l.amtId==="frei" && !clean(l.amtFrei)) E.push("Bezeichnung des Amtes fehlt.");
+  if(!Number.isInteger(l.plaetze)||l.plaetze<1||l.plaetze>20) E.push("Zahl der zu besetzenden Plätze: 1 bis 20.");
+  if(l.plaetze>1 && l.aufteilung==="zwei" && (!Number.isInteger(l.frauenPlaetze)||l.frauenPlaetze<1||l.frauenPlaetze>l.plaetze)) E.push("Zahl der Frauen-Plätze muss zwischen 1 und der Gesamtzahl liegen.");
+  if(l.mehrheit==="einfach" && (!Number.isInteger(l.quorumOhneNein)||l.quorumOhneNein<1||l.quorumOhneNein>100)) E.push("Mindestquorum ohne Nein-Stimmen: 1 bis 100 %.");
+  if(l.mehrheit==="hoch" && (!Number.isInteger(l.quorumHoch)||l.quorumHoch<50||l.quorumHoch>=100)) E.push("Erhöhtes Quorum: 50 bis 99 %.");
+  if(!l.c1) E.push("Bestätigung fehlt: Einladung mindestens 10 Tage vorher (§ 3 Abs. 2).");
+  if(!l.c2) E.push("Bestätigung fehlt: Wahlkommission in offener Abstimmung bestimmt (§ 4 Abs. 1).");
+  if(!l.c3) E.push("Bestätigung fehlt: Kein Mitglied der Wahlkommission kandidiert (§ 4 Abs. 4).");
+  return E;
+}
+function pruefeBewerber(wg){
+  const E=[], W=[], K=sortK(wg);
+  wg.kandidaten.forEach((k,i)=>{
+    const vn=clean(k.vn), nn=clean(k.nn);
+    if(!vn&&!nn) return;
+    if(!vn||!nn) E.push(`Zeile ${i+1}: Vor- und Nachname angeben.`);
+    else if(!NAME_RE.test(vn)||!NAME_RE.test(nn)) E.push(`Zeile ${i+1}: Name enthält unzulässige Zeichen.`);
+    if((vn+nn).length>50) E.push(`Zeile ${i+1}: Name zu lang (passt nicht auf den Stimmzettel).`);
+    if(clean(k.zus).length>30) E.push(`Zeile ${i+1}: Zusatz zu lang (max. 30 Zeichen).`);
+    if(vn&&nn&&!k.zust) E.push(`${esc(nn)}, ${esc(vn)}: Zustimmung zur Kandidatur nicht bestätigt (§ 7 Abs. 2/3).`);
+  });
+  const keys=K.map(k=>(k.vn+" "+k.nn+" "+k.zus).toLocaleLowerCase("de"));
+  const dop=[...new Set(keys.filter((x,i)=>keys.indexOf(x)!==i))];
+  if(dop.length) E.push("Doppelter Name: "+esc(dop.join(", "))+" – bei Namensgleichheit einen Zusatz eintragen.");
+  if(!K.length) E.push("Mindestens eine Bewerberin / ein Bewerber.");
+  if(K.length>20) E.push("Höchstens 20 Personen pro Stimmzettel.");
+  if(!Number.isInteger(wg.plaetze)||wg.plaetze<1||wg.plaetze>20) E.push("Plätze in diesem Wahlgang: 1 bis 20.");
+  if(wg.regel){
+    const r=wg.regel;
+    if(!clean(r.beschluss)) E.push("Abweichende Mehrheit: Bitte den Versammlungsbeschluss (GO-Antrag) kurz festhalten.");
+    if(r.mehrheit==="einfach" && (!Number.isInteger(r.quorumOhneNein)||r.quorumOhneNein<1||r.quorumOhneNein>100)) E.push("Mindestquorum ohne Nein-Stimmen: 1 bis 100 %.");
+    if(r.mehrheit==="hoch" && (!Number.isInteger(r.quorumHoch)||r.quorumHoch<50||r.quorumHoch>=100)) E.push("Erhöhtes Quorum: 50 bis 99 %.");
+  }
+  if(wg.typ==="frauen" && !wg.bestFrauen) E.push("Bestätigung fehlt: In diesem Wahlgang kandidieren nur Frauen (§ 6 Abs. 1).");
+  if(wg.typ==="stichwahl"){
+    if(K.length<=wg.plaetze) E.push(`Nur noch ${K.length} Bewerber für ${wg.plaetze} ${pl(wg.plaetze,"Platz","Plätze")}: Statt der Stichwahl ist ein <b>weiterer Wahlgang</b> aufzurufen (§ 12 Abs. 2).`);
+  }
+  if(K.length && K.length<wg.plaetze && wg.typ!=="stichwahl") W.push(`Weniger Bewerber (${K.length}) als Plätze (${wg.plaetze}) – es werden Plätze frei bleiben.`);
+  if(L().delegierte===false && /landesvorstand|parteivorstand/i.test(amtText(L()))) W.push("Bei Partei- oder Landesvorstand gilt zusätzlich die Höchstzahl für Mandatsträger (§ 11 Abs. 4, § 12 Abs. 3) – wird hier <b>nicht</b> automatisch geprüft.");
+  return {E,W,K};
+}
+function pruefeStimmzettel(wg){
+  const E=[], K=sortK(wg);
+  if(!wg.zettelArt) E.push("Bitte wählen: Stimmzettel drucken oder Vordrucke verwenden.");
+  if(wg.zettelArt==="vordruck"){
+    const z=int(wg.zeilenVordruck);
+    if(!z||z<1) E.push("Bitte angeben, wie viele Namenszeilen eure Vordrucke haben.");
+    else if(z<K.length) E.push(`Eure Vordrucke haben nur ${z} Zeilen, es kandidieren aber ${K.length}. Bitte „Stimmzettel drucken“ wählen.`);
+  }
+  if(wg.zettelArt==="druck"){ const n=int(wg.druckAnzahl); if(!n||n<1||n>1000) E.push("Anzahl zu druckender Stimmzettel: 1 bis 1000."); }
+  return E;
+}
+function pruefeAbgabe(wg){
+  const E=[], W=[];
+  const ab=int(wg.abgegeben), aus=int(wg.ausgegeben), anw=int(wg.anwesend);
+  if(ab===null||ab<0) E.push("Zahl der abgegebenen Stimmzettel (in der Urne gezählt) fehlt.");
+  if(ab!==null && aus!==null && ab>aus) W.push(`Mehr Stimmzettel in der Urne (${ab}) als ausgegeben (${aus})! Das ist ein möglicher Wahlfehler: Wahlhandlung abbrechen und wiederholen, wenn er das Ergebnis beeinflussen kann (§ 14 Abs. 1). Grund im Protokoll festhalten.`);
+  if(ab!==null && anw!==null && ab>anw) W.push(`Mehr Stimmzettel (${ab}) als anwesende Stimmberechtigte (${anw})! Möglicher Wahlfehler – siehe § 14 Abs. 1.`);
+  if(aus!==null && anw!==null && aus>anw) W.push(`Mehr Stimmzettel ausgegeben (${aus}) als Stimmberechtigte anwesend (${anw}).`);
+  return {E,W};
+}
+function pruefeAuszaehlung(wg){
+  const E=[], W=[], st=stats(wg), ab=int(wg.abgegeben)||0, nein=neinErlaubt(wg);
+  if(wg.modus==="einzeln"){
+    if(st.erfasst!==ab){
+      const t=`Erfasst: ${st.erfasst} Stimmzettel – abgegeben laut Urne: ${ab}.`;
+      if(clean(wg.notizAbw)) W.push(t+" Abweichung ist begründet (wird protokolliert).");
+      else E.push(t+" Bitte alle Stimmzettel erfassen oder die Abweichung begründen (ggf. Wahlfehler, § 14).");
+    }
+  } else {
+    if(st.g+st.u!==ab) E.push(`Gültige (${st.g}) + ungültige (${st.u}) = ${st.g+st.u}, abgegeben sind aber ${ab}.`);
+    st.K.forEach(k=>{ const s=st.p[k.id];
+      if(s.J+s.N+s.E!==st.g) E.push(`${esc(nameK(k))}: Ja+Nein+Enthaltung = ${s.J+s.N+s.E}, muss gleich der Zahl gültiger Stimmzettel (${st.g}) sein.`);
+      if(!nein && s.N>0) E.push(`${esc(nameK(k))}: In diesem Wahlgang gibt es keine Nein-Stimmen (§ 8 Abs. 5).`);
+    });
+    const sumJ=st.K.reduce((a,k)=>a+st.p[k.id].J,0);
+    if(sumJ>st.g*wg.plaetze) E.push(`Summe der Ja-Stimmen (${sumJ}) ist größer als gültige Stimmzettel × Plätze (${st.g*wg.plaetze}) – unmöglich, bitte nachzählen.`);
+    if(st.u>0 && !clean(wg.notizUng)) W.push("Gründe für ungültige Stimmzettel bitte in der Notiz festhalten (für das Protokoll).");
+  }
+  if(st.erfasst===0) E.push("Noch keine Stimmzettel erfasst.");
+  return {E,W,st};
+}
+function schrittFehler(wg,i){
+  if(i===0) return pruefeBewerber(wg).E.length>0;
+  if(i===1) return pruefeStimmzettel(wg).length>0;
+  if(i===2) return pruefeAbgabe(wg).E.length>0;
+  if(i===3) return pruefeAuszaehlung(wg).E.length>0;
+  return false;
+}
+function ersterFehlerSchritt(wg){ for(let i=0;i<4;i++) if(schrittFehler(wg,i)) return i; return 4; }
+
+/* =====================================================================
+   ANSICHTEN
+   ===================================================================== */
+function render(){
+  const s=APP.screen; let h="";
+  if(s==="menu") h=viewMenu();
+  else if(s==="druck") h=viewDruck();
+  else if(s==="einst") h=viewEinst();
+  else if(s==="live") h = !L()||!L().eingerichtet ? viewEinrichtung() : viewLive();
+  $("app").innerHTML=h;
+  speichern();
+}
+
+/* ---------- Menü ---------- */
+function viewMenu(){
+  const l=L();
+  return `<div class="menu">
+    <div class="kachel" data-act="go" data-v="druck"><div class="n">1</div><h2>Ausfüllbaren Druck erstellen</h2>
+      <p>Blanko-Stimmzettel auf Vorrat: Wahl angeben, Anzahl potentieller Bewerber – fertig. 4 Stimmzettel pro A4-Seite.</p></div>
+    <div class="kachel" data-act="live"><div class="n">2</div><h2>Wahl live</h2>
+      <p>Für die Wahlkommission: Bewerber erfassen, Stimmzettel vorbereiten, auszählen, Ergebnis nach Wahlordnung, Protokoll.</p>
+      ${l&&l.eingerichtet?`<p style="margin-top:10px"><b>Laufende Wahl:</b> ${esc(amtText(l))} · ${fmtD(l.datum)} · ${l.wgs.length} ${pl(l.wgs.length,"Wahlgang","Wahlgänge")}</p>`:""}</div>
+  </div>
+  <div style="max-width:900px;margin:0 auto" class="btns">
+    <button data-act="go" data-v="einst">Einstellungen (Gliederung, Logo)</button>
+    <button data-act="import">Wahl aus Datei öffnen…</button>
+    <span class="sp"></span>
+    ${l?`<button data-act="liveNeu">Neue Wahl beginnen</button><button data-act="allesLoeschen">Alle Wahldaten löschen</button>`:""}
+  </div>
+  <div style="max-width:900px;margin:14px auto 0">${msg("i","Alles läuft lokal in diesem Browser. Es werden keine Daten übertragen. Eine laufende Wahl wird automatisch in diesem Browser gesichert, damit nichts verloren geht – nach der Wahl mit „Alle Wahldaten löschen“ entfernen.")}</div>`;
+}
+function viewEinst(){
+  const E=APP.einst;
+  return `<div class="card" style="max-width:640px;margin:0 auto">
+    <h2>Einstellungen</h2><p class="hint">Gilt für alle Stimmzettel und Protokolle.</p>
+    <label class="l">Gliederung</label><input type="text" data-bind="einst.gliederung" value="${esc(E.gliederung)}" placeholder="z. B. Kreisverband Emsland">
+    <label class="l">Logo <span class="opt">(Standard: Die-Linke-Logo; optional eigenes Logo, z. B. mit Kreisverband)</span></label><div style="margin:6px 0"><img src="${E.logo||LOGO_STD}" style="height:40px"></div>
+    <div class="btns" style="margin-top:0"><button data-act="logo">Logo-Datei wählen…</button>${E.logo?'<button data-act="logoWeg">Standard-Logo verwenden</button>':""}</div>
+    <div class="btns"><span class="sp"></span><button class="prim" data-act="menu">Fertig</button></div></div>`;
+}
+
+/* ---------- 1. Ausfüllbarer Druck ---------- */
+function druckFehler(){
+  const d=APP.druck, E=[];
+  if(d.amtId==="frei" && !clean(d.amtFrei)) E.push("Bezeichnung der Wahl fehlt.");
+  if(!Number.isInteger(d.bewerber)||d.bewerber<1||d.bewerber>20) E.push("Potentielle Bewerber: 1 bis 20.");
+  if(!Number.isInteger(d.exemplare)||d.exemplare<1||d.exemplare>2000) E.push("Anzahl Stimmzettel: 1 bis 2000.");
+  if(d.ja!=="" && (int(d.ja)===null||int(d.ja)<1||int(d.ja)>d.bewerber)) E.push("Ja-Stimmen: leer lassen oder 1 bis Anzahl Bewerber.");
+  return E;
+}
+function druckOpts(){
+  const d=APP.druck;
+  return {wahl:amtText(d), wg:clean(d.wahlgang), ja:int(d.ja)||"", nein:true, namen:null, zeilen:d.bewerber||1, layout:layoutFuer(d.bewerber||1), muster:d.muster};
+}
+function viewDruck(){
+  const d=APP.druck, E=druckFehler(), o=druckOpts(), b=boegenHTML(o,d.exemplare||1,true);
+  return `<div class="grid2"><div>
+    <div class="card"><h2>Ausfüllbaren Druck erstellen</h2>
+    <p class="hint">Blanko-Stimmzettel auf Vorrat. Namen, Wahlgang und Ja-Stimmen trägt die Wahlkommission später ein – <b>Wahl live</b> sagt euch dann genau was.</p>
+    <label class="l">Welche Wahl?</label>
+    <select data-bind="druck.amtId">${AEMTER.map(a=>`<option value="${a.id}" ${a.id===d.amtId?"selected":""}>${a.id?esc(a.t):"– offen lassen (Linie zum Ausfüllen) –"}</option>`).join("")}</select>
+    ${d.amtId==="frei"||d.amtId==="liste"?`<label class="l">${d.amtId==="liste"?"Listenplatz":"Bezeichnung"}</label><input type="text" data-bind="druck.amtFrei" value="${esc(d.amtFrei)}">`:""}
+    <label class="l">Potentielle Bewerber <span class="opt">(= Namenszeilen)</span></label>
+    <div class="row"><span class="seg">${[3,5,10].map(n=>`<button data-act="druckN" data-v="${n}" class="${d.bewerber===n?"on":""}">${n}</button>`).join("")}</span>
+      <input type="number" min="1" max="20" data-bind="druck.bewerber" data-num value="${d.bewerber??""}" style="max-width:110px"></div>
+    <label class="l">Anzahl Stimmzettel</label>
+    <input type="number" min="1" max="2000" data-bind="druck.exemplare" data-num value="${d.exemplare??""}">
+    <h3>Optional vorbelegen</h3>
+    <div class="row"><div><label class="l">Wahlgang <span class="opt">(leer = Linie)</span></label><input type="text" data-bind="druck.wahlgang" value="${esc(d.wahlgang)}" maxlength="12"></div>
+    <div><label class="l">Ja-Stimmen <span class="opt">(leer = Linie)</span></label><input type="number" min="1" data-bind="druck.ja" value="${esc(d.ja)}"></div></div>
+    <label class="chk"><input type="checkbox" data-bind="druck.muster" ${d.muster?"checked":""}> Probedruck mit „MUSTER“</label>
+    ${E.map(e=>msg("e",e)).join("")}
+    ${msg("i",`${o.layout===4?"4 Stimmzettel pro A4-Seite (A6, schneiden)":"Mehr als 10 Zeilen: 2 Stimmzettel pro A4-Seite quer (A5)"} · ${b.seiten} ${pl(b.seiten,"Seite","Seiten")}. Die Nein-Spalte ist immer drauf – ob sie gestrichen werden muss, sagt euch „Wahl live“ (§ 8 Abs. 5).`)}
+    ${msg("i","Alle Stimmzettel eines Wahlgangs müssen gleich aussehen (Form und Farbe, § 8 Abs. 1) – pro Wahlgang einen Stapel in einer Papierfarbe verwenden.")}
+    <div class="btns"><button data-act="menu">← Menü</button><span class="sp"></span><button class="prim gross" data-act="druckDruck" ${E.length?"disabled":""}>Drucken / PDF</button></div>
+    </div></div>
+    <div>${vorschau(b.html,o.layout===2)}</div></div>`;
+}
+
+/* ---------- 2. Wahl live: Einrichtung ---------- */
+function viewEinrichtung(){
+  if(!L()) APP.live=neueLive();
+  const l=L(), E=pruefeEinrichtung(), a=AEMTER.find(x=>x.id===l.amtId);
+  return `<div class="card" style="max-width:760px;margin:0 auto">
+    <h2>Wahl live · Einrichtung</h2><p class="hint">Einmal pro Wahl (Amt). Danach führt euch die Software durch alle Wahlgänge.</p>
+    <label class="l">Gliederung</label><input type="text" data-bind="einst.gliederung" value="${esc(APP.einst.gliederung)}" placeholder="z. B. Kreisverband Emsland">
+    <div class="row"><div><label class="l">Versammlung</label><input type="text" data-bind="live.versammlung" value="${esc(l.versammlung)}" placeholder="z. B. Kreismitgliederversammlung"></div>
+      <div style="max-width:190px"><label class="l">Datum</label><input type="date" data-bind="live.datum" value="${esc(l.datum)}"></div></div>
+    <label class="l">Ort <span class="opt">(optional)</span></label><input type="text" data-bind="live.ort" value="${esc(l.ort)}">
+    <label class="l">Gewählt wird</label>
+    <select data-bind="live.amtId" data-act="amtWahl">${AEMTER.map(x=>`<option value="${x.id}" ${x.id===l.amtId?"selected":""}>${esc(x.t)}</option>`).join("")}</select>
+    ${l.amtId==="frei"||l.amtId==="liste"?`<label class="l">${l.amtId==="liste"?"Listenplatz":"Bezeichnung"}</label><input type="text" data-bind="live.amtFrei" value="${esc(l.amtFrei)}">`:""}
+    <label class="chk"><input type="checkbox" data-bind="live.delegierte" ${l.delegierte?"checked":""}> Delegiertenwahl (einfache Mehrheit, weitere Bewerber mit Mehrheit werden Ersatzdelegierte – § 10 Abs. 2, § 11 Abs. 2)</label>
+    <label class="l">Zu besetzende Plätze insgesamt</label>
+    <input type="number" min="1" max="20" data-bind="live.plaetze" data-num value="${l.plaetze??""}" style="max-width:120px">
+    ${l.plaetze>1?`<label class="l">Mehrere gleiche Ämter (§ 6)</label><div class="opts">
+      <label><input type="radio" name="auf" data-bind="live.aufteilung" value="zwei" ${l.aufteilung==="zwei"?"checked":""}> <span>Zwei Wahlgänge: zuerst die Frauen vorbehaltenen Plätze, dann die verbleibenden (§ 6 Abs. 1) – <b>Regelfall</b></span></label>
+      <label><input type="radio" name="auf" data-bind="live.aufteilung" value="gemeinsam" ${l.aufteilung==="gemeinsam"?"checked":""}> <span>Ein gemeinsamer Wahlgang – nur wenn nicht mehr Männer kandidieren, als nach Quotierung höchstens gewählt werden können (§ 6 Abs. 2)</span></label></div>
+      ${l.aufteilung==="zwei"?`<label class="l">Davon Frauen vorbehalten</label><input type="number" min="1" data-bind="live.frauenPlaetze" data-num value="${l.frauenPlaetze??""}" style="max-width:120px"> <span class="mut">Mindestquote nach Bundessatzung § 10 Abs. 4 – bitte prüfen.</span>`:""}`:""}
+    <label class="l">Erforderliche Mehrheit</label>
+    <div class="opts">
+      <label><input type="radio" name="meh" data-bind="live.mehrheit" value="absolut" ${l.mehrheit==="absolut"?"checked":""}> <span>Absolute Mehrheit – Ja &gt; Nein + Enthaltungen (§ 10 Abs. 1, Standard)</span></label>
+      <label><input type="radio" name="meh" data-bind="live.mehrheit" value="einfach" ${l.mehrheit==="einfach"?"checked":""}> <span>Einfache Mehrheit – Ja &gt; Nein; ohne Nein-Stimmen Mindestquorum (§ 10 Abs. 2; Delegiertenwahl oder Beschluss)</span></label>
+      <label><input type="radio" name="meh" data-bind="live.mehrheit" value="hoch" ${l.mehrheit==="hoch"?"checked":""}> <span>Höheres Quorum (Satzung oder Beschluss, § 10 Abs. 1 Satz 2)</span></label></div>
+    ${l.mehrheit==="einfach"?`<label class="l">Mindestquorum ohne Nein-Stimmen (% der gültigen Stimmzettel)</label><input type="number" min="1" max="100" data-bind="live.quorumOhneNein" data-num value="${l.quorumOhneNein??""}" style="max-width:120px"> <span class="mut">Standard 25 % (ein Viertel)</span>`:""}
+    ${l.mehrheit==="hoch"?`<label class="l">Ja-Stimmen auf mehr als … % der gültigen Stimmzettel</label><input type="number" min="50" max="99" data-bind="live.quorumHoch" data-num value="${l.quorumHoch??""}" style="max-width:120px">`:""}
+    <label class="l">Ergänzende Versammlungsbeschlüsse zur Wahlordnung <span class="opt">(kommen ins Protokoll, § 13 Abs. 2)</span></label>
+    <textarea data-bind="live.beschluesse" placeholder="z. B. Redezeit 3 Minuten je Bewerbung; Mindestquorum 20 %">${esc(l.beschluesse)}</textarea>
+    <h3>Vor der Wahl bestätigen</h3>
+    <label class="chk"><input type="checkbox" data-bind="live.c1" ${l.c1?"checked":""}> Zur Wahl wurde mindestens 10 Tage vorher eingeladen (§ 3 Abs. 2).</label>
+    <label class="chk"><input type="checkbox" data-bind="live.c2" ${l.c2?"checked":""}> Die Wahlkommission wurde in offener Abstimmung bestimmt und hat eine Wahlleitung (§ 4 Abs. 1).</label>
+    <label class="chk"><input type="checkbox" data-bind="live.c3" ${l.c3?"checked":""}> Kein Mitglied der Wahlkommission kandidiert – bzw. bei Kreis-/Ortsverbänden bis 100 Mitglieder ruht dessen Funktion während der eigenen Kandidatur (§ 4 Abs. 4).</label>
+    ${E.length?E.map(e=>msg("e",e)).join(""):msg("o","Alles vollständig.")}
+    <div class="btns"><button data-act="menu">← Menü</button><span class="sp"></span><button class="prim gross" data-act="einrichten" ${E.length?"disabled":""}>Wahl starten →</button></div>
+  </div>`;
+}
+
+/* ---------- 2. Wahl live: Hauptansicht ---------- */
+function viewLive(){
+  const l=L(), wg=WG();
+  const side = l.wgs.map((w,i)=>{
+    const a = w.fertig? auswerten(w):null;
+    return `<button class="wg ${i===l.aktiv?"on":""}" data-act="wg" data-v="${i}"><b>${i+1}. ${esc(TYP[w.typ].t)}</b>
+      <small>${w.plaetze} ${pl(w.plaetze,"Platz","Plätze")} · ${sortK(w).length} Bewerber</small>
+      <small>${w.fertig?`<span class="tag g">abgeschlossen</span> ${a.angenommen.length} gewählt`:'<span class="tag y">läuft</span>'}</small></button>`;
+  }).join("");
+  const steps = SCHRITTE.map((s,i)=>{
+    const ok = i<4 && !schrittFehler(wg,i) && i<wg.schritt;
+    return `<button data-act="schritt" data-v="${i}" class="${i===wg.schritt?"on":ok||(wg.fertig&&i<5)?"ok":""}">${i+1}. ${s}</button>`;
+  }).join("");
+  let body="";
+  switch(wg.schritt){
+    case 0: body=viewBewerber(wg); break;
+    case 1: body=viewStimmzettel(wg); break;
+    case 2: body=viewAbgabe(wg); break;
+    case 3: body=viewAuszaehlung(wg); break;
+    case 4: body=viewErgebnis(wg); break;
+    case 5: body=viewProtokoll(wg); break;
+  }
+  const ges=l.plaetze, bes=besetztGesamt();
+  return `<div class="gridL">
+    <div class="side">
+      <div class="card" style="padding:12px">
+        <b>${esc(amtText(l))}</b><br><span class="mut">${esc(l.versammlung)} · ${fmtD(l.datum)}</span><br>
+        <span class="mut">Besetzt: ${bes} von ${ges}</span>
+        <div class="btns" style="margin-top:8px"><button data-act="einrichtungAendern" style="font-size:12px;padding:5px 8px">Einrichtung</button><button data-act="export" style="font-size:12px;padding:5px 8px">Sichern…</button></div>
+      </div>
+      ${side}
+    </div>
+    <div>
+      <div class="card">
+        <div class="steps">${steps}</div>
+        ${wg.fertig && wg.schritt<4 ? msg("i","Dieser Wahlgang ist abgeschlossen. Änderungen sind gesperrt. <a href='#' data-act='wiederoeffnen'>Wieder öffnen</a>"):""}
+        ${body}
+      </div>
+    </div></div>`;
+}
+function navBtns(wg, fehler, weiterText){
+  return `<div class="btns">${wg.schritt>0?`<button data-act="schritt" data-v="${wg.schritt-1}">← Zurück</button>`:""}<span class="sp"></span>
+    <button class="prim gross" data-act="schritt" data-v="${wg.schritt+1}" ${fehler?"disabled":""}>${weiterText||"Weiter →"}</button></div>`;
+}
+const gesperrt = wg => wg.fertig ? "disabled" : "";
+
+/* Mehrheit / Quorum je Wahlgang (GO-Antrag, § 2 Abs. 3) */
+function regelGesperrt(wg){ return wg.fertig || wg.zettel.length>0 || int(wg.abgegeben)!==null || wg.sumG!=="" || wg.sumU!==""; }
+function regelBox(wg){
+  const gesp=regelGesperrt(wg), r=wg.regel, d=gesp?"disabled":"";
+  const aktiv=mehrheitsRegel(wg);
+  let h=`<div class="card" style="background:#fafafa;margin-top:14px"><b>Mehrheit / Quorum in diesem Wahlgang</b>
+    <div class="msg i" style="margin-top:8px">Gilt: ${esc(aktiv.text)}${wg.regel?" <b>(per Versammlungsbeschluss)</b>":""}</div>`;
+  if(wg.typ==="stichwahl"){ return h+`<div class="mut">In der Stichwahl entscheidet die höchste Ja-Stimmenzahl (§ 12 Abs. 2).</div></div>`; }
+  h+=`<label class="chk"><input type="checkbox" data-act="regelSchalter" ${r?"checked":""} ${d}> Durch Geschäftsordnungsantrag / Versammlungsbeschluss geändert (§ 2 Abs. 3)</label>`;
+  if(r){
+    h+=`<div class="opts" style="margin-top:8px">
+      <label><input type="radio" name="wmeh" data-bind="wg.regel.mehrheit" value="absolut" ${r.mehrheit==="absolut"?"checked":""} ${d}> <span>Absolute Mehrheit (Ja &gt; Nein + Enthaltungen)</span></label>
+      <label><input type="radio" name="wmeh" data-bind="wg.regel.mehrheit" value="einfach" ${r.mehrheit==="einfach"?"checked":""} ${d}> <span>Einfache Mehrheit (Ja &gt; Nein); ohne Nein-Stimmen Mindestquorum</span></label>
+      <label><input type="radio" name="wmeh" data-bind="wg.regel.mehrheit" value="hoch" ${r.mehrheit==="hoch"?"checked":""} ${d}> <span>Höheres Quorum</span></label></div>
+      ${r.mehrheit==="einfach"?`<label class="l">Mindestquorum ohne Nein-Stimmen (% der gültigen Stimmzettel)</label><input type="number" min="1" max="100" data-num data-bind="wg.regel.quorumOhneNein" value="${r.quorumOhneNein??""}" style="max-width:120px" ${d}> <span class="mut">Wahlordnung: 25 %</span>`:""}
+      ${r.mehrheit==="hoch"?`<label class="l">Ja-Stimmen auf mehr als … % der gültigen Stimmzettel</label><input type="number" min="50" max="99" data-num data-bind="wg.regel.quorumHoch" value="${r.quorumHoch??""}" style="max-width:120px" ${d}>`:""}
+      <label class="l">Beschluss (Wortlaut / Abstimmungsergebnis)</label><input type="text" data-bind="wg.regel.beschluss" value="${esc(r.beschluss)}" placeholder="z. B. GO-Antrag: Quorum 20 %, angenommen mit 34/5/2" ${d}>
+      <label class="chk"><input type="checkbox" data-bind="wg.regel.folgend" ${r.folgend?"checked":""} ${d}> Gilt auch für alle folgenden Wahlgänge dieser Wahl</label>`;
+  }
+  h+= gesp && !wg.fertig ? msg("w","Die Wahlhandlung hat begonnen – die Regel kann nicht mehr geändert werden. Ein Beschluss darf nie rückwirkend auf eine bereits stattgefundene Wahlhandlung angewendet werden (§ 2 Abs. 3).") :
+      msg("i","Änderungen nur <b>vor</b> der Stimmabgabe. Der Beschluss kommt ins Protokoll (§ 13 Abs. 2).");
+  return h+"</div>";
+}
+
+/* Schritt 1: Bewerber */
+function viewBewerber(wg){
+  const P=pruefeBewerber(wg), K=P.K, d=gesperrt(wg), stich=wg.typ==="stichwahl";
+  const rows = wg.kandidaten.map((k,i)=>`<tr>
+    <td class="mut">${i+1}</td>
+    <td><input type="text" data-bind="wg.kandidaten.${i}.vn" value="${esc(k.vn)}" placeholder="Vorname" ${d||(stich?"disabled":"")}></td>
+    <td><input type="text" data-bind="wg.kandidaten.${i}.nn" value="${esc(k.nn)}" placeholder="Nachname" ${d||(stich?"disabled":"")}></td>
+    <td><input type="text" data-bind="wg.kandidaten.${i}.zus" value="${esc(k.zus)}" placeholder="z. B. OV Lingen" ${d||(stich?"disabled":"")}></td>
+    <td style="text-align:center"><input type="checkbox" data-bind="wg.kandidaten.${i}.zust" ${k.zust?"checked":""} ${d} title="Zustimmung liegt vor"></td>
+    <td><button data-act="kandWeg" data-v="${i}" ${d} title="${stich?"Bewerbung zurückgezogen":"Entfernen"}">✕</button></td></tr>`).join("");
+  return `<h2>${esc(TYP[wg.typ].t)} <span class="mut" style="font-weight:normal;font-size:13px">(${TYP[wg.typ].p})</span></h2>
+    <label class="l">Plätze in diesem Wahlgang = Ja-Stimmen je Stimmzettel</label>
+    <input type="number" min="1" max="20" data-bind="wg.plaetze" data-num value="${wg.plaetze??""}" style="max-width:120px" ${d}>
+    ${wg.typ==="frauen"?`<label class="chk"><input type="checkbox" data-bind="wg.bestFrauen" ${wg.bestFrauen?"checked":""} ${d}> Bestätigt: In diesem Wahlgang kandidieren nur Frauen (§ 6 Abs. 1).</label>`:""}
+    ${stich?msg("i","Stichwahl: Neue Bewerbungen sind unzulässig, Nachrücken für zurückgezogene Bewerbungen ist nicht möglich (§ 12 Abs. 2). Zurückziehen = Zeile entfernen."):""}
+    ${wg.typ==="weiterer"?msg("i","Weiterer Wahlgang: Neue Vorschläge nur von wahlberechtigten Versammlungsteilnehmenden (§ 7 Abs. 1)."):""}
+    <h3>Bewerberinnen und Bewerber</h3>
+    <table class="t"><thead><tr><th></th><th>Vorname</th><th>Nachname</th><th>Zusatz <span style="font-weight:normal">(optional)</span></th><th title="Zustimmung liegt vor">Zustimmung ✓</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="btns" style="margin-top:8px"><button data-act="kandNeu" ${d||(stich?"disabled":"")||(wg.kandidaten.length>=20?"disabled":"")}>+ Person</button>
+      <span class="mut">${K.length} von max. 20 · Zustimmung: schriftlich (auch elektronisch) oder bei Anwesenheit per Zuruf (§ 7 Abs. 2/3)</span></div>
+    ${K.length?msg("i","Reihenfolge auf dem Stimmzettel (alphabetisch, § 8 Abs. 2): "+K.map((k,i)=>`${i+1}. ${esc(nameK(k))}`).join(" · ")):""}
+    ${K.length?msg("i", neinErlaubt(wg)?`Nein-Stimmen sind <b>möglich</b> (${K.length} Bewerber, ${wg.plaetze} ${pl(wg.plaetze,"Platz","Plätze")}).`:`Nein-Stimmen <b>entfallen</b> (${K.length} Bewerber > ${wg.plaetze} ${pl(wg.plaetze,"Platz","Plätze")}, § 8 Abs. 5).`):""}
+    ${P.W.map(w=>msg("w",w)).join("")}${P.E.map(e=>msg("e",e)).join("")}
+    ${regelBox(wg)}
+    ${msg("i","Vorstellung: Alle Bewerber erhalten angemessene, gleiche Redezeit (§ 7 Abs. 5). Danach die Bewerberliste schließen.")}
+    ${navBtns(wg,P.E.length,"Bewerberliste schließen →")}`;
+}
+
+/* Schritt 2: Stimmzettel */
+function stimmzettelOpts(wg){
+  const K=sortK(wg), z=Math.max(K.length,1);
+  return {wahl:amtText(L()), wg:String(L().wgs.indexOf(wg)+1), ja:wg.plaetze, nein:neinErlaubt(wg), namen:K.map(k=>nameK(k)+(k.zus?` (${k.zus})`:"")), zeilen:z, layout:layoutFuer(z), muster:false};
+}
+function viewStimmzettel(wg){
+  const E=pruefeStimmzettel(wg), K=sortK(wg), nr=L().wgs.indexOf(wg)+1, nein=neinErlaubt(wg), d=gesperrt(wg);
+  let inhalt="";
+  if(wg.zettelArt==="druck"){
+    const o=stimmzettelOpts(wg), n=int(wg.druckAnzahl)||1, b=boegenHTML(o,n,true);
+    inhalt=`<label class="l">Anzahl Stimmzettel <span class="opt">(mind. Zahl der Stimmberechtigten)</span></label>
+      <div class="row"><input type="number" min="1" max="1000" data-bind="wg.druckAnzahl" value="${esc(wg.druckAnzahl)}" style="max-width:140px" ${d}>
+      <span class="mut">${o.layout===4?"4 pro A4-Seite":"2 pro A4-Seite quer"} · ${b.seiten} ${pl(b.seiten,"Seite","Seiten")}</span>
+      <button class="prim" data-act="zettelDruck" ${E.length?"disabled":""}>Drucken / PDF</button></div>
+      ${msg("i","Alle Stimmzettel auf Papier derselben Farbe drucken (§ 8 Abs. 1). Für jeden Wahlgang am besten eine andere Farbe.")}
+      ${vorschau(b.html,o.layout===2)}`;
+  }
+  if(wg.zettelArt==="vordruck"){
+    const z=int(wg.zeilenVordruck);
+    const todo=[
+      `Pro Wahlgang einen Stapel Vordrucke <b>einer Papierfarbe</b> nehmen – alle Stimmzettel müssen gleich aussehen (§ 8 Abs. 1).`,
+      `Bei <b>Wahl</b> eintragen (falls nicht vorgedruckt): <b>${esc(amtText(L()))}</b>`,
+      `Bei <b>Wahlgang</b> eintragen: <b>${nr}</b>`,
+      `Bei <b>Ja-Stimmen</b> eintragen: <b>${wg.plaetze}</b>`,
+      `Namen in <b>genau dieser Reihenfolge</b> eintragen:<br>${K.map((k,i)=>`&nbsp;&nbsp;Zeile ${i+1}: <b>${esc(nameK(k))}</b>${k.zus?` (${esc(k.zus)})`:""}`).join("<br>")}`,
+      z && z>K.length ? `Zeilen <b>${K.length+1} bis ${z}</b> komplett durchstreichen (Name und Kreise).` : null,
+      nein ? `Die <b>Nein-Spalte bleibt stehen</b> – Nein-Stimmen sind möglich.` : `Die <b>Nein-Spalte durchstreichen</b> – mehr Bewerber als Plätze, Nein-Stimmen entfallen (§ 8 Abs. 5).`,
+      `Alle ausgefüllten Stimmzettel gegenprüfen: identisch? Dann ausgeben.`
+    ].filter(Boolean);
+    inhalt=`<label class="l">Wie viele Namenszeilen haben eure Vordrucke?</label>
+      <input type="number" min="1" max="20" data-bind="wg.zeilenVordruck" value="${esc(wg.zeilenVordruck??"")}" style="max-width:120px" ${d}>
+      ${z&&z>=K.length?`<h3>So füllt ihr die Vordrucke aus</h3><ol class="todo">${todo.map(t=>`<li>${t}</li>`).join("")}</ol>
+      <div class="btns"><button data-act="anleitungDruck">Anleitung drucken</button></div>`:""}`;
+  }
+  return `<h2>Stimmzettel vorbereiten</h2><p class="hint">${nr}. Wahlgang · ${K.length} Bewerber · ${wg.plaetze} ${pl(wg.plaetze,"Ja-Stimme","Ja-Stimmen")} · ${nein?"mit":"ohne"} Nein-Spalte</p>
+    <div class="opts">
+      <label><input type="radio" name="za" data-bind="wg.zettelArt" value="druck" ${wg.zettelArt==="druck"?"checked":""} ${d}> <span><b>Fertige Stimmzettel drucken</b> – mit Namen und allen Angaben</span></label>
+      <label><input type="radio" name="za" data-bind="wg.zettelArt" value="vordruck" ${wg.zettelArt==="vordruck"?"checked":""} ${d}> <span><b>Vordrucke zum Ausfüllen sind vorhanden</b> – es wird nichts gedruckt, ihr bekommt eine Ausfüll-Anleitung</span></label>
+    </div>
+    ${inhalt}
+    ${E.map(e=>msg("e",e)).join("")}
+    ${navBtns(wg,E.length,"Stimmzettel sind bereit →")}`;
+}
+
+/* Schritt 3: Stimmabgabe */
+function viewAbgabe(wg){
+  const P=pruefeAbgabe(wg), d=gesperrt(wg);
+  return `<h2>Stimmabgabe</h2>
+    <ol class="todo">
+      <li>Wahlgang eröffnen und die Regeln ansagen: <b>${wg.plaetze} ${pl(wg.plaetze,"Ja-Stimme","Ja-Stimmen")}</b>, je Name ein Kreuz, ${neinErlaubt(wg)?"Ja / Nein / Enthaltung":"nur Ja oder Enthaltung (keine Nein-Stimmen)"}, ohne Kreuz = Enthaltung.</li>
+      <li>Stimmzettel <b>nur an Stimmberechtigte</b> ausgeben, ausgegebene zählen.</li>
+      <li>Geheime Stimmabgabe sicherstellen (§ 2 Abs. 1).</li>
+      <li>Wahlgang schließen. Urne öffnen, Stimmzettel <b>ungeöffnet zählen</b> und Zahl unten eintragen.</li>
+    </ol>
+    ${msg("i","Bewertung in diesem Wahlgang: "+esc(mehrheitsRegel(wg).text)+(wg.regel?" (per Versammlungsbeschluss). ":" ")+"Eine Änderung per GO-Antrag ist nur <b>jetzt, vor der Stimmabgabe</b> möglich – dazu zurück zu Schritt 1.")}
+    <div class="row">
+      <div><label class="l">Anwesende Stimmberechtigte <span class="opt">(optional)</span></label><input type="number" min="0" data-bind="wg.anwesend" value="${esc(wg.anwesend)}" ${d}></div>
+      <div><label class="l">Ausgegebene Stimmzettel <span class="opt">(optional)</span></label><input type="number" min="0" data-bind="wg.ausgegeben" value="${esc(wg.ausgegeben)}" ${d}></div>
+      <div><label class="l">Abgegebene Stimmzettel (Urne)</label><input type="number" min="0" data-bind="wg.abgegeben" value="${esc(wg.abgegeben)}" ${d}></div>
+    </div>
+    ${P.W.map(w=>msg("w",w)).join("")}${P.E.map(e=>msg("e",e)).join("")}
+    ${navBtns(wg,P.E.length,"Zur Auszählung →")}`;
+}
+
+/* Schritt 4: Auszählung */
+function aktuellerZettelStatus(wg){
+  const K=sortK(wg), ja=K.filter(k=>UI.cur[k.id]==="J").length;
+  const gruende=Object.keys(UI.ung).filter(k=>UI.ung[k]);
+  if(ja>wg.plaetze) gruende.unshift("zuviel");
+  return {ja, gruende:[...new Set(gruende)]};
+}
+function viewAuszaehlung(wg){
+  const P=pruefeAuszaehlung(wg), st=P.st, K=st.K, nein=neinErlaubt(wg), d=gesperrt(wg), ab=int(wg.abgegeben)||0;
+  const tabelle = `<table class="t"><thead><tr><th>Name</th><th class="num">Ja</th>${nein?'<th class="num">Nein</th>':""}<th class="num">Enthaltung</th></tr></thead><tbody>
+    ${K.map(k=>`<tr><td>${esc(nameK(k))}</td><td class="num">${st.p[k.id].J}</td>${nein?`<td class="num">${st.p[k.id].N}</td>`:""}<td class="num">${st.p[k.id].E}</td></tr>`).join("")}</tbody></table>`;
+  let inhalt="";
+  if(wg.modus==="einzeln"){
+    const s=aktuellerZettelStatus(wg), ungueltig=s.gruende.length>0, alle=ab>0&&wg.zettel.length>=ab&&!UI.mehr;
+    inhalt = alle ? msg("o",`<b>Alle ${ab} Stimmzettel erfasst.</b> Bitte rechts noch einmal mit den Papier-Stimmzetteln abgleichen, dann „Ergebnis ermitteln“. <a href="#" data-act="mehr">Doch noch einen Stimmzettel erfassen</a>`) : `<div class="card" style="background:#fafafa">
+      <div class="row" style="align-items:center"><div><span class="zaehler">Stimmzettel ${wg.zettel.length+1}</span> <span class="mut">von ${ab}</span></div>
+      <div style="text-align:right"><span class="big" style="color:${s.ja>wg.plaetze?"var(--err)":"inherit"}">${s.ja}</span> <span class="mut">/ ${wg.plaetze} Ja</span></div></div>
+      <table class="t" style="margin-top:8px"><tbody>${K.map(k=>{const v=UI.cur[k.id]||"";return `<tr><td><b>${esc(k.nn)}</b>, ${esc(k.vn)}</td><td><div class="vote">
+        <button class="J ${v==="J"?"on":""}" data-act="mark" data-k="${k.id}" data-v="J" ${d}>Ja</button>
+        ${nein?`<button class="N ${v==="N"?"on":""}" data-act="mark" data-k="${k.id}" data-v="N" ${d}>Nein</button>`:""}
+        <button class="E ${v==="E"?"on":""}" data-act="mark" data-k="${k.id}" data-v="E" ${d}>Enth.</button></div></td></tr>`}).join("")}</tbody></table>
+      <div class="mut" style="margin:6px 0">Kein Kreuz bei einem Namen = Enthaltung (§ 8 Abs. 3). Ein leerer Stimmzettel ist gültig (nur Enthaltungen).</div>
+      <details ${Object.values(UI.ung).some(Boolean)?"open":""}><summary style="cursor:pointer;font-weight:bold;margin-top:6px">Stimmzettel ist ungültig, weil … (§ 9 Abs. 2)</summary>
+        ${["unklar","geheim","fremd","sonst"].map(g=>`<label class="chk"><input type="checkbox" data-act="ung" data-v="${g}" ${UI.ung[g]?"checked":""} ${d}> ${UNG[g]}</label>`).join("")}
+        ${!nein?`<div class="msg i">Kreuz in einer gestrichenen Nein-Spalte: Die Wahlkommission entscheidet, ob der Wille erkennbar ist – im Zweifel „Wille nicht erkennbar“.</div>`:""}
+      </details>
+      ${s.ja>wg.plaetze?msg("e",`${s.ja} Ja-Stimmen, erlaubt sind ${wg.plaetze} → Stimmzettel ist <b>ungültig</b> (§ 9 Abs. 2).`):""}
+      <div class="btns"><button data-act="zettelLeeren" ${d}>Zurücksetzen</button><span class="sp"></span>
+        <button class="prim gross" data-act="zettelErfassen" ${d}>${ungueltig?"Als UNGÜLTIG erfassen":"Gültig erfassen"} (Enter)</button></div>
+    </div>
+    <div class="row" style="align-items:flex-start"><div>
+      <h3>Zwischenstand · ${st.g} gültig · ${st.u} ungültig · ${st.erfasst} von ${ab} erfasst</h3>${tabelle}</div>
+      <div><h3>Erfasste Stimmzettel</h3><div class="liste-z"><table class="t"><tbody>
+      ${wg.zettel.map((z,i)=>({z,i})).reverse().map(({z,i})=>`<tr><td class="mut">${i+1}</td><td>${z.ung&&z.ung.length?`<span class="tag r">ungültig</span> <small>${z.ung.map(g=>esc(UNG[g].split(" (")[0])).join(", ")}</small>`:
+        `<small>${K.filter(k=>z.m[k.id]==="J").map(k=>"✓ "+esc(k.nn)).join(", ")||"nur Enthaltungen"}${K.some(k=>z.m[k.id]==="N")?" · ✗ "+K.filter(k=>z.m[k.id]==="N").map(k=>esc(k.nn)).join(", "):""}</small>`}</td>
+        <td><button data-act="zettelWeg" data-v="${i}" ${d} style="padding:3px 7px" title="Löschen">✕</button></td></tr>`).join("")||'<tr><td class="mut">noch keine</td></tr>'}
+      </tbody></table></div></div></div>
+    ${st.erfasst!==ab?`<label class="l">Abweichung zur Urnenzählung begründen <span class="opt">(nur falls nötig)</span></label><textarea data-bind="wg.notizAbw" ${d}>${esc(wg.notizAbw)}</textarea>`:""}`;
+  } else {
+    inhalt = `<p class="hint">Gezählte Summen aus der Strichliste eintragen. Je Name gilt: Ja + ${nein?"Nein + ":""}Enthaltung = Zahl der gültigen Stimmzettel.</p>
+      <div class="row"><div><label class="l">Gültige Stimmzettel</label><input type="number" min="0" data-bind="wg.sumG" value="${esc(wg.sumG)}" ${d}></div>
+      <div><label class="l">Ungültige Stimmzettel</label><input type="number" min="0" data-bind="wg.sumU" value="${esc(wg.sumU)}" ${d}></div></div>
+      <table class="t" style="margin-top:10px"><thead><tr><th>Name</th><th>Ja</th>${nein?"<th>Nein</th>":""}<th>Enthaltung</th></tr></thead><tbody>
+      ${K.map(k=>{const s=wg.summen[k.id]||{};return `<tr><td>${esc(nameK(k))}</td>
+        <td><input type="number" min="0" data-bind="wg.summen.${k.id}.J" value="${esc(s.J??"")}" ${d}></td>
+        ${nein?`<td><input type="number" min="0" data-bind="wg.summen.${k.id}.N" value="${esc(s.N??"")}" ${d}></td>`:""}
+        <td><input type="number" min="0" data-bind="wg.summen.${k.id}.E" value="${esc(s.E??"")}" ${d}></td></tr>`}).join("")}</tbody></table>
+      <label class="l">Gründe für ungültige Stimmzettel</label><textarea data-bind="wg.notizUng" ${d}>${esc(wg.notizUng)}</textarea>`;
+  }
+  return `<h2>Auszählung</h2>
+    ${msg("i","Die Auszählung ist parteiöffentlich, darf aber nicht gestört werden. Es dürfen keine Rückschlüsse auf das Wahlverhalten möglich sein (§ 9 Abs. 1).")}
+    <div style="margin:10px 0"><span class="seg"><button data-act="modus" data-v="einzeln" class="${wg.modus==="einzeln"?"on":""}" ${d}>Jeden Stimmzettel erfassen (empfohlen)</button><button data-act="modus" data-v="summen" class="${wg.modus==="summen"?"on":""}" ${d}>Summen eintragen</button></span></div>
+    ${inhalt}
+    ${P.W.map(w=>msg("w",w)).join("")}${P.E.map(e=>msg("e",e)).join("")}
+    ${navBtns(wg,P.E.length,"Ergebnis ermitteln →")}`;
+}
+
+/* Schritt 5: Ergebnis */
+function folgeOptionen(wg, a){
+  const l=L(), out=[];
+  if(a.gleich && !a.gleich.geklaert){
+    if(wg.typ==="stichwahl"){
+      out.push({art:"los"});
+    } else {
+      out.push({art:"text", c:"w", t:`Stimmengleichheit zwischen ${a.gleich.kand.map(z=>esc(nameK(z.k))).join(", ")} um ${a.gleich.plaetze} ${pl(a.gleich.plaetze,"Platz","Plätze")}: Es entscheidet eine <b>Stichwahl</b> (§ 11 Abs. 3).`});
+      out.push({art:"btn", act:"folgeStichGleich", t:"Stichwahl bei Stimmengleichheit anlegen"});
+    }
+  }
+  const phase=wg.phase;
+  const ziel = phase==="frauen" ? l.frauenPlaetze : phase==="gemischt" ? l.plaetze-l.frauenPlaetze : l.plaetze;
+  const offen = ziel - besetztGesamtMit(wg,phase) - a.offenGleich;
+  if(offen>0){
+    out.push({art:"text", c:"w", t:`<b>${offen} ${pl(offen,"Platz bleibt","Plätze bleiben")} unbesetzt.</b> Die Versammlung beschließt (§ 12 Abs. 1): Wahl vertagen, weiteren Wahlgang aufrufen oder Stichwahl herbeiführen.`});
+    const vs=stichVorschlag(wg,a,offen);
+    out.push({art:"btn", act:"folgeWeiterer", v:offen, t:`Weiteren Wahlgang anlegen (${offen} ${pl(offen,"Platz","Plätze")})`});
+    if(vs.length>offen) out.push({art:"btn", act:"folgeStich", v:offen, t:`Stichwahl anlegen: ${vs.map(z=>esc(z.k.nn)).join(", ")}`});
+    else out.push({art:"text", c:"i", t:"Eine Stichwahl ist nicht möglich (nicht mehr Bewerber mit Ja-Stimmen als freie Plätze) – stattdessen weiterer Wahlgang (§ 12 Abs. 2)."});
+    out.push({art:"btn", act:"vertagen", t:"Wahl vertagen"});
+  }
+  if(phase==="frauen" && offen<=0 && !(a.gleich&&!a.gleich.geklaert) && !l.wgs.some(w=>w.phase==="gemischt")){
+    out.push({art:"text", c:"o", t:"Die Frauen vorbehaltenen Plätze sind besetzt. Nächster Schritt: <b>Wahlgang für die verbleibenden Plätze</b> (§ 6 Abs. 1)."});
+  }
+  if(phase==="frauen" && !l.wgs.some(w=>w.phase==="gemischt")){
+    const rest=l.plaetze-l.frauenPlaetze;
+    if(rest>0) out.push({art:"btn", act:"folgeGemischt", t:`Wahlgang verbleibende Plätze anlegen (${rest})`, prim: offen<=0});
+    if(offen>0) out.push({art:"text", c:"i", t:"Ob unbesetzte Frauen-Plätze im Wahlgang für die verbleibenden Plätze besetzt werden dürfen, richtet sich nach der Bundessatzung (§ 10 Abs. 4) – bitte prüfen, bevor ihr weitermacht."});
+  }
+  if(offen<=0 && !(a.gleich&&!a.gleich.geklaert) && (phase!=="frauen" || l.wgs.some(w=>w.phase==="gemischt") || l.plaetze===l.frauenPlaetze) && besetztGesamtMit(wg)>=l.plaetze){
+    out.push({art:"text", c:"o", t:"<b>Alle Plätze sind besetzt.</b> Ergebnis bekanntgeben, Protokoll drucken und von zwei Mitgliedern der Wahlkommission unterschreiben lassen."});
+  }
+  return out;
+}
+function besetztGesamtMit(wg, phase){
+  // wie besetztGesamt, aber der aktuelle Wahlgang zählt mit (auch wenn noch nicht "fertig")
+  return L().wgs.filter(w=>(w.fertig||w===wg) && (!phase||w.phase===phase)).reduce((s,w)=>s+auswerten(w).angenommen.length,0);
+}
+function viewErgebnis(wg){
+  const a=auswerten(wg), st=a.st, nein=neinErlaubt(wg), d=gesperrt(wg);
+  const statusTag = z => z.status==="gew" ? `<span class="tag g">gewählt${z.los?" (Los)":""}</span>` :
+    z.status==="gleich" ? `<span class="tag y">Stimmengleichheit</span>` :
+    z.status==="ersatz" ? `<span class="tag b">Ersatzdelegierte/r ${z.ersatzNr}</span>` : `<span class="tag r">nicht gewählt</span>`;
+  const folge=folgeOptionen(wg,a);
+  const losBox = folge.some(f=>f.art==="los") ? `<div class="card" style="border-color:var(--warn)"><b>Stimmengleichheit in der Stichwahl → das Los entscheidet (§ 11 Abs. 3).</b>
+     <p class="hint">Los ziehen (z. B. Namen in gleich großen, verdeckten Zetteln). Dann ${a.gleich.plaetze===1?"die gezogene Person":"die "+a.gleich.plaetze+" gezogenen Personen"} hier ankreuzen:</p>
+     ${a.gleich.kand.map(z=>`<label class="chk"><input type="checkbox" data-act="los" data-v="${z.k.id}" ${wg.los.includes(z.k.id)?"checked":""} ${d}> ${esc(nameK(z.k))}</label>`).join("")}</div>` : "";
+  return `<h2>Ergebnis</h2>
+    <p class="hint">${esc(a.r.text)}</p>
+    <div class="row" style="margin-bottom:8px"><div>Abgegeben: <b>${int(wg.abgegeben)||0}</b></div><div>Gültig: <b>${st.g}</b></div><div>Ungültig: <b>${st.u}</b></div></div>
+    <table class="t"><thead><tr><th>Name</th><th class="num">Ja</th>${nein?'<th class="num">Nein</th>':""}<th class="num">Enth.</th><th>Mehrheit</th><th>Ergebnis</th>${a.gew.length?"<th>Annahme (§ 13 Abs. 1)</th>":""}</tr></thead><tbody>
+    ${a.zeilen.map(z=>`<tr><td><b>${esc(z.k.nn)}</b>, ${esc(z.k.vn)}</td><td class="num"><b>${z.J}</b></td>${nein?`<td class="num">${z.N}</td>`:""}<td class="num">${z.E}</td>
+      <td>${z.ok?"✓":"✗"} <small class="mut">${esc(z.why)}</small></td><td>${statusTag(z)}</td>
+      ${a.gew.length?`<td>${z.status==="gew"?`<label class="chk" style="margin:0"><input type="checkbox" data-bind="wg.annahme.${z.k.id}_x" ${wg.annahme[z.k.id+"_x"]?"checked":""} ${d}> widerspricht / nimmt nicht an</label>`:""}</td>`:""}</tr>`).join("")}
+    </tbody></table>
+    ${a.gew.length?msg("i","Ergebnis bekanntgeben. Die Wahl gilt als angenommen, wenn die Gewählten nicht <b>unmittelbar</b> nach der Bekanntgabe widersprechen (§ 13 Abs. 1)."):""}
+    ${a.abgelehnt.length?msg("w",`${a.abgelehnt.map(z=>esc(nameK(z.k))).join(", ")} ${pl(a.abgelehnt.length,"hat","haben")} nicht angenommen – der Platz ist vakant und durch Nachwahl zu besetzen (§ 13 Abs. 3).`):""}
+    ${a.ersatz.length?msg("i","Ersatzdelegierte in der Reihenfolge ihrer Stimmenzahl (§ 11 Abs. 2)."+(a.ersatz.some((z,i)=>i>0&&z.J===a.ersatz[i-1].J)?" <b>Achtung:</b> gleiche Stimmenzahl in der Reihenfolge – ggf. Stichwahl/Los klären.":"")):""}
+    ${losBox}
+    <h3>Was jetzt zu tun ist</h3>
+    ${folge.filter(f=>f.art==="text").map(f=>msg(f.c,f.t)).join("")}
+    ${wg.fertig?`<div class="btns">${folge.filter(f=>f.art==="btn").map(f=>`<button class="${f.prim?"prim":""}" data-act="${f.act}" data-v="${f.v??""}">${f.t}</button>`).join("")}</div>`:
+      msg("i","Erst „Ergebnis feststellen“, dann könnt ihr den nächsten Wahlgang anlegen.")}
+    <div class="btns"><button data-act="schritt" data-v="3">← Auszählung</button><span class="sp"></span>
+      ${wg.fertig?`<button class="prim gross" data-act="schritt" data-v="5">Zum Protokoll →</button>`:`<button class="prim gross" data-act="feststellen" ${folge.some(f=>f.art==="los")&&!(a.gleich&&a.gleich.geklaert)?"disabled":""}>Ergebnis feststellen</button>`}</div>`;
+}
+
+/* Schritt 6: Protokoll */
+function protokollHTML(){
+  const l=L(), E=APP.einst;
+  const wgs=l.wgs.filter(w=>w.fertig);
+  const teile = wgs.map(w=>{
+    const a=auswerten(w), nein=neinErlaubt(w), nr=l.wgs.indexOf(w)+1;
+    const ung = w.modus==="einzeln" ? Object.entries(a.st.gr).map(([g,n])=>`${esc(UNG[g].split(" (")[0])}: ${n}`).join("; ") : esc(w.notizUng);
+    return `<h2>${nr}. ${esc(TYP[w.typ].t)} (${TYP[w.typ].p}) – ${w.plaetze} ${pl(w.plaetze,"Platz","Plätze")}</h2>
+      <div>Anwesende Stimmberechtigte: ${esc(w.anwesend||"–")} · Ausgegeben: ${esc(w.ausgegeben||"–")} · Abgegeben: ${esc(w.abgegeben)} · Gültig: ${a.st.g} · Ungültig: ${a.st.u}${ung?" ("+ung+")":""}</div>
+      <div>${esc(a.r.text)} ${nein?"":"Nein-Stimmen entfielen (§ 8 Abs. 5)."}</div>
+      ${w.regel&&w.typ!=="stichwahl"?`<div><b>Abweichende Regel per Versammlungsbeschluss:</b> ${esc(w.regel.beschluss)}</div>`:""}
+      <table><thead><tr><th>Name</th><th>Ja</th>${nein?"<th>Nein</th>":""}<th>Enth.</th><th>Ergebnis</th></tr></thead><tbody>
+      ${a.zeilen.map(z=>`<tr><td>${esc(nameK(z.k))}${z.k.zus?" ("+esc(z.k.zus)+")":""}</td><td class="n">${z.J}</td>${nein?`<td class="n">${z.N}</td>`:""}<td class="n">${z.E}</td>
+        <td>${z.status==="gew"?(w.annahme[z.k.id+"_x"]?"gewählt – Annahme abgelehnt":"gewählt, angenommen")+(z.los?" (durch Los)":""):z.status==="gleich"?"Stimmengleichheit":z.status==="ersatz"?"Ersatzdelegierte/r "+z.ersatzNr:"nicht gewählt"}</td></tr>`).join("")}
+      </tbody></table>${clean(w.notizAbw)?`<div>Abweichung Urne/Erfassung: ${esc(w.notizAbw)}</div>`:""}${w.folge?`<div>Weiteres Verfahren: ${esc(w.folge)}</div>`:""}`;
+  }).join("");
+  return `<div class="sheet a4 lang"><div class="prot">
+    <h1>Wahlprotokoll</h1>
+    <div>${clean(E.gliederung)?esc(clean(E.gliederung))+" · ":""}${esc(l.versammlung)} · ${fmtD(l.datum)}${l.ort?" · "+esc(l.ort):""}</div>
+    <div><b>Wahl:</b> ${esc(amtText(l))} · zu besetzen: ${l.plaetze}${l.plaetze>1&&l.aufteilung==="zwei"?` (davon ${l.frauenPlaetze} Frauen vorbehalten)`:""}${l.delegierte?" · Delegiertenwahl":""}</div>
+    <div><b>Ergänzende Versammlungsbeschlüsse:</b> ${esc(l.beschluesse)||"keine"}</div>
+    ${teile||"<p>Noch kein Wahlgang abgeschlossen.</p>"}
+    ${l.vertagt?"<p><b>Die Wahl wurde vertagt.</b></p>":""}
+    <p style="margin-top:4mm;font-size:2.8mm">Wahlunterlagen (Protokoll, Stimmzettel, Zähllisten) für die Dauer der Wahlperiode aufbewahren (§ 13 Abs. 2). Anfechtung binnen zwei Wochen bei der Schiedskommission möglich (§ 15).</p>
+    <div class="sig"><div>Datum, Unterschrift Wahlkommission</div><div>Datum, Unterschrift Wahlkommission</div></div>
+  </div></div>`;
+}
+function viewProtokoll(wg){
+  return `<h2>Protokoll</h2>
+    <p class="hint">Das Protokoll enthält alle abgeschlossenen Wahlgänge dieser Wahl. Es muss von mindestens zwei Mitgliedern der Wahlkommission unterschrieben werden (§ 13 Abs. 2).</p>
+    ${!wg.fertig?msg("w","Dieser Wahlgang ist noch nicht festgestellt und fehlt im Protokoll."):""}
+    <div class="btns"><button data-act="schritt" data-v="4">← Ergebnis</button><span class="sp"></span><button class="prim gross" data-act="protDruck">Protokoll drucken / PDF</button></div>
+    ${vorschau(protokollHTML(),false)}`;
+}
+
+/* =====================================================================
+   AKTIONEN
+   ===================================================================== */
+function setPfad(pfad, wert){
+  const t=pfad.split("."); let o;
+  if(t[0]==="wg") o=WG(); else if(t[0]==="live") o=L(); else o=APP[t[0]];
+  for(let i=1;i<t.length-1;i++){ if(o[t[i]]==null) o[t[i]]={}; o=o[t[i]]; }
+  o[t[t.length-1]]=wert;
+}
+function neuerWahlgang(o){
+  const l=L(), alt=WG(); const wg=neuerWG(o);
+  if(alt && alt.regel && alt.regel.folgend && wg.typ!=="stichwahl") wg.regel=Object.assign({},alt.regel); l.wgs.push(wg); l.aktiv=l.wgs.length-1; UI={cur:{},ung:{}}; return wg;
+}
+function kopieK(z){ return {id:z.k.id, vn:z.k.vn, nn:z.k.nn, zus:z.k.zus, zust:true}; }
+const ACT = {
+  menu(){ APP.screen="menu"; },
+  go(el){ APP.screen=el.dataset.v; },
+  live(){ APP.screen="live"; if(!L()) APP.live=neueLive(); },
+  liveNeu(){ if(confirm("Neue Wahl beginnen? Die laufende Wahl wird gelöscht (vorher ggf. „Sichern…“).")){ APP.live=neueLive(); APP.screen="live"; } },
+  allesLoeschen(){ if(confirm("Alle Wahldaten (Namen, Stimmen) aus diesem Browser löschen?")){ APP.live=null; } },
+  logo(){ $("fileLogo").click(); },
+  logoWeg(){ APP.einst.logo=""; },
+  druckN(el){ APP.druck.bewerber=+el.dataset.v; },
+  druckDruck(){ const o=druckOpts(); drucken(boegenHTML(o,APP.druck.exemplare,false).html, o.layout===2); },
+  amtWahl(){ const a=AEMTER.find(x=>x.id===L().amtId); if(a&&a.n){ L().plaetze=a.n; L().frauenPlaetze=Math.ceil(a.n/2); } L().delegierte=!!(a&&a.del); if(a&&a.del) L().mehrheit="einfach"; },
+  einrichten(){
+    const l=L(); if(pruefeEinrichtung().length) return;
+    if(!l.wgs.length){
+      if(l.plaetze>1 && l.aufteilung==="zwei") neuerWahlgang({typ:"frauen", phase:"frauen", plaetze:l.frauenPlaetze, kandidaten:[{id:uid(),vn:"",nn:"",zus:"",zust:false}]});
+      else neuerWahlgang({typ:l.plaetze>1?"gemeinsam":"einzel", phase:"einzel", plaetze:l.plaetze, kandidaten:[{id:uid(),vn:"",nn:"",zus:"",zust:false}]});
+    }
+    l.eingerichtet=true;
+  },
+  einrichtungAendern(){ if(L().wgs.some(w=>w.fertig)){ alert("Es gibt bereits abgeschlossene Wahlgänge – die Einrichtung kann nicht mehr geändert werden."); return; } L().eingerichtet=false; },
+  wg(el){ L().aktiv=+el.dataset.v; UI={cur:{},ung:{}}; },
+  schritt(el){
+    const wg=WG(), z=+el.dataset.v;
+    if(z>wg.schritt){ const f=ersterFehlerSchritt(wg); if(f<z && !wg.fertig){ wg.schritt=f; return; } }
+    if(z===5 && !wg.fertig && wg.schritt<4){ wg.schritt=4; return; }
+    wg.schritt=Math.max(0,Math.min(5,z));
+  },
+  regelSchalter(){ const wg=WG(); if(regelGesperrt(wg)) return;
+    if(wg.regel){ wg.regel=null; return; }
+    const l=L(); wg.regel={mehrheit:l.mehrheit, quorumOhneNein:l.quorumOhneNein, quorumHoch:l.quorumHoch, beschluss:"", folgend:false}; },
+  kandNeu(){ const wg=WG(); if(wg.kandidaten.length<20) wg.kandidaten.push({id:uid(),vn:"",nn:"",zus:"",zust:false}); },
+  kandWeg(el){ const wg=WG(), i=+el.dataset.v, k=wg.kandidaten[i];
+    if((clean(k.vn)||clean(k.nn)) && !confirm(`${clean(k.vn)} ${clean(k.nn)} entfernen${wg.typ==="stichwahl"?" (Bewerbung zurückgezogen)":""}?`)) return;
+    wg.kandidaten.splice(i,1); if(!wg.kandidaten.length && wg.typ!=="stichwahl") wg.kandidaten.push({id:uid(),vn:"",nn:"",zus:"",zust:false}); },
+  zettelDruck(){ const wg=WG(), o=stimmzettelOpts(wg); drucken(boegenHTML(o,int(wg.druckAnzahl)||1,false).html, o.layout===2); },
+  anleitungDruck(){ const ol=document.querySelector("ol.todo"); if(!ol) return;
+    drucken(`<div class="sheet a4"><div class="prot"><h1>Ausfüll-Anleitung Stimmzettel</h1><div>${esc(amtText(L()))} · ${L().wgs.indexOf(WG())+1}. Wahlgang · ${fmtD(L().datum)}</div><ol style="font-size:3.6mm;line-height:1.7">${ol.innerHTML}</ol></div></div>`,false); },
+  modus(el){ const wg=WG(); if(el.dataset.v===wg.modus) return;
+    if(wg.modus==="einzeln" && wg.zettel.length && !confirm("Bereits erfasste Stimmzettel bleiben gespeichert, zählen aber im Summen-Modus nicht. Wechseln?")) return;
+    wg.modus=el.dataset.v; },
+  mark(el){ const k=el.dataset.k, v=el.dataset.v; UI.cur[k] = UI.cur[k]===v ? "" : v; },
+  ung(el){ UI.ung[el.dataset.v]=el.checked; },
+  zettelLeeren(){ UI={cur:{},ung:{}}; },
+  mehr(){ UI.mehr=true; },
+  zettelErfassen(){
+    const wg=WG(); if(wg.fertig) return;
+    const s=aktuellerZettelStatus(wg), ab=int(wg.abgegeben)||0;
+    if(wg.zettel.length>=ab && !confirm(`Es sind bereits ${wg.zettel.length} Stimmzettel erfasst, laut Urne wurden ${ab} abgegeben. Trotzdem erfassen?`)) return;
+    const m={}; sortK(wg).forEach(k=>{ if(UI.cur[k.id]) m[k.id]=UI.cur[k.id]; });
+    wg.zettel.push({m, ung:s.gruende});
+    UI={cur:{},ung:{}};
+  },
+  zettelWeg(el){ if(confirm(`Stimmzettel ${+el.dataset.v+1} löschen?`)) WG().zettel.splice(+el.dataset.v,1); },
+  los(el){ const wg=WG(), id=el.dataset.v; wg.los = el.checked ? [...new Set([...wg.los,id])] : wg.los.filter(x=>x!==id); },
+  feststellen(){ const wg=WG(); if(pruefeAuszaehlung(wg).E.length){ alert("Die Auszählung hat noch Fehler."); return; }
+    if(!confirm("Ergebnis feststellen? Danach sind die Eingaben dieses Wahlgangs gesperrt.")) return; wg.fertig=true; },
+  wiederoeffnen(){ if(confirm("Wahlgang wieder öffnen? Folgende Wahlgänge, die darauf aufbauen, müsst ihr selbst prüfen.")) WG().fertig=false; },
+  folgeStichGleich(){ const wg=WG(), a=auswerten(wg);
+    wg.folge=`Stichwahl wegen Stimmengleichheit (${a.gleich.plaetze} ${pl(a.gleich.plaetze,"Platz","Plätze")})`;
+    neuerWahlgang({typ:"stichwahl", phase:wg.phase, plaetze:a.gleich.plaetze, kandidaten:a.gleich.kand.map(kopieK), neueErlaubt:false}); },
+  folgeStich(el){ const wg=WG(), a=auswerten(wg), n=+el.dataset.v, vs=stichVorschlag(wg,a,n);
+    if(!confirm(`Hat die Versammlung eine Stichwahl beschlossen (§ 12 Abs. 1)?\n\nStichwahl um ${n} ${pl(n,"Platz","Plätze")}: ${vs.map(z=>nameK(z.k)).join(", ")}`)) return;
+    wg.folge=`Stichwahl beschlossen (${n} ${pl(n,"Platz","Plätze")})`;
+    neuerWahlgang({typ:"stichwahl", phase:wg.phase, plaetze:n, kandidaten:vs.map(kopieK), neueErlaubt:false}); },
+  folgeWeiterer(el){ const wg=WG(), a=auswerten(wg), n=+el.dataset.v;
+    if(!confirm(`Hat die Versammlung einen weiteren Wahlgang beschlossen (§ 12 Abs. 1)?\n\n${n} ${pl(n,"Platz","Plätze")}. Nicht gewählte Bewerber werden übernommen, ihr könnt Bewerbungen streichen oder neue aufnehmen.`)) return;
+    const gew=new Set(a.gew.map(z=>z.k.id));
+    wg.folge=`Weiterer Wahlgang beschlossen (${n} ${pl(n,"Platz","Plätze")})`;
+    const ks=a.zeilen.filter(z=>!gew.has(z.k.id)).map(kopieK); ks.forEach(k=>k.zust=false);
+    neuerWahlgang({typ:"weiterer", phase:wg.phase, plaetze:n, kandidaten:ks.length?ks:[{id:uid(),vn:"",nn:"",zus:"",zust:false}]}); },
+  folgeGemischt(){ const l=L(), wg=WG(), rest=l.plaetze-l.frauenPlaetze;
+    const gewIds=new Set(l.wgs.flatMap(w=>w.fertig?auswerten(w).gew.map(z=>z.k.id):[]));
+    const ks=[]; l.wgs.filter(w=>w.phase==="frauen").forEach(w=>sortK(w).forEach(k=>{ if(!gewIds.has(k.id)&&!ks.some(x=>x.id===k.id)) ks.push({id:k.id,vn:k.vn,nn:k.nn,zus:k.zus,zust:false}); }));
+    wg.folge = wg.folge || "Weiter mit dem Wahlgang für die verbleibenden Plätze";
+    neuerWahlgang({typ:"gemischt", phase:"gemischt", plaetze:rest, kandidaten:ks.concat([{id:uid(),vn:"",nn:"",zus:"",zust:false}])});
+    alert("Nicht gewählte Bewerberinnen aus dem Frauen-Wahlgang wurden übernommen – bitte streichen, wer nicht antritt, und Zustimmung für alle neu bestätigen."); },
+  vertagen(){ if(confirm("Hat die Versammlung die Vertagung der Wahl beschlossen (§ 12 Abs. 1)?")){ L().vertagt=true; WG().folge="Wahl vertagt"; WG().schritt=5; } },
+  protDruck(){ drucken(protokollHTML(),false); },
+  export(){
+    const blob=new Blob([JSON.stringify({app:"stimmzettel",version:VERSION,live:L(),einst:{gliederung:APP.einst.gliederung}},null,1)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download=`Wahl_${L().datum}_${amtText(L()).replace(/[^\p{L}\p{N}]+/gu,"-").slice(0,40)}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  },
+  import(){ $("fileImport").click(); }
+};
+
+/* ---------- Event-Delegation ---------- */
+document.addEventListener("click", ev=>{
+  const el=ev.target.closest("[data-act]"); if(!el || el.disabled) return;
+  if(el.tagName==="INPUT" || el.tagName==="SELECT") return;  // werden über change behandelt
+  ev.preventDefault();
+  const f=ACT[el.dataset.act]; if(f){ f(el); render(); }
+});
+document.addEventListener("input", ev=>{
+  const el=ev.target, p=el.dataset.bind; if(!p || el.type==="checkbox" || el.type==="radio") return;
+  let v=el.value; if(el.hasAttribute("data-num")) v = v===""? null : int(v);
+  setPfad(p,v); speichern();
+  if(APP.screen==="druck"){ clearTimeout(window._dt); window._dt=setTimeout(render,250); }
+});
+document.addEventListener("change", ev=>{
+  const el=ev.target;
+  if(!el.dataset.bind && el.dataset.act && ACT[el.dataset.act]){ ACT[el.dataset.act](el); render(); return; }
+  const p=el.dataset.bind; if(!p) return;
+  let v = el.type==="checkbox" ? el.checked : el.value;
+  if(el.hasAttribute("data-num")) v = v===""? null : int(v);
+  setPfad(p,v);
+  if(el.dataset.act && ACT[el.dataset.act]) ACT[el.dataset.act](el);
+  const textartig = el.tagName==="TEXTAREA" || (el.tagName==="INPUT" && !["checkbox","radio"].includes(el.type));
+  if(!textartig){ render(); return; }
+  // Text-/Zahlfelder: erst rendern, wenn der Fokus gewechselt hat – dann Fokus und Cursor wiederherstellen
+  setTimeout(()=>{
+    const a=document.activeElement, pfad=a&&a.dataset?a.dataset.bind:null;
+    let s0=null,s1=null; try{ s0=a.selectionStart; s1=a.selectionEnd; }catch(x){}
+    render();
+    if(pfad){ const f=document.querySelector(`[data-bind="${CSS.escape(pfad)}"]`); if(f){ f.focus(); try{ if(s0!==null) f.setSelectionRange(s0,s1); }catch(x){} } }
+  },0);
+});
+document.addEventListener("keydown", ev=>{
+  if(ev.key!=="Enter") return;
+  const t=ev.target; if(t.tagName==="TEXTAREA") return;
+  if(APP.screen==="live" && L() && L().eingerichtet && WG().schritt===3 && WG().modus==="einzeln" && !WG().fertig && (UI.mehr || WG().zettel.length<(int(WG().abgegeben)||0)) && !(t.tagName==="INPUT"&&t.type!=="checkbox")){
+    ev.preventDefault(); ACT.zettelErfassen(); render();
+  }
+});
+$("fileLogo").onchange=e=>{ const f=e.target.files[0]; if(!f) return; if(f.size>800000){ alert("Logo bitte kleiner als 800 KB."); return; }
+  const r=new FileReader(); r.onload=()=>{ APP.einst.logo=r.result; render(); }; r.readAsDataURL(f); e.target.value=""; };
+$("fileImport").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.app!=="stimmzettel"||!j.live||!Array.isArray(j.live.wgs)) throw 0;
+      if(L() && !confirm("Die laufende Wahl wird ersetzt. Fortfahren?")) return;
+      APP.live=Object.assign(neueLive(), j.live); APP.live.wgs=APP.live.wgs.map(w=>neuerWG(w));
+      if(j.einst&&j.einst.gliederung&&!APP.einst.gliederung) APP.einst.gliederung=j.einst.gliederung;
+      APP.screen="live"; render();
+    }catch(x){ alert("Keine gültige Wahl-Datei."); } };
+  r.readAsText(f); e.target.value=""; };
+window.addEventListener("resize",()=>render());
+$("hlogo").src=LOGO_STD;
+$("ver").innerHTML="Version "+VERSION+(UPDATE_URL?` · <a href="${esc(UPDATE_URL)}" target="_blank" rel="noopener">Updates</a>`:"");
+render();
+</script>
+</body>
+</html>
